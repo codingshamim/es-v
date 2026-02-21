@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | ES FITT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            light: '#ffffff',
+                            dark: '#000000',
+                        },
+                        accent: {
+                            green: '#22c55e',
+                            blue: '#3b82f6',
+                            teal: '#14b8a6',
+                            red: '#ef4444',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Bengali', 'sans-serif'],
+                        bengali: ['Noto Sans Bengali', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+        }
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+        }
+        .step {
+            display: none;
+        }
+        .step.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .verification-input {
+            width: 3rem;
+            height: 3rem;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .success-icon {
+            animation: scaleIn 0.5s ease-out;
+        }
+        @keyframes scaleIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen">
+    
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-black/95 backdrop-blur-sm border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center border border-gray-800">
+                        <span class="text-black font-bold text-sm">ES</span>
+                    </div>
+                    <div>
+                        <h1 class="text-white font-bold text-lg leading-none">ES FITT</h1>
+                        <span class="text-accent-teal text-[10px] uppercase tracking-wider">Next Level Tees</span>
+                    </div>
+                </a>
+                
+                <!-- Navigation Buttons -->
+                <div class="flex items-center gap-3">
+                    <a href="login.html" class="flex items-center gap-2 px-4 py-2 rounded-md border border-[#3a3a3a] text-sm text-[#e0e0e0] hover:bg-[#1a1a1a] transition-colors font-bengali">
+                        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+                        </svg>
+                        লগিন
+                    </a>
+                    <a href="register.html" class="flex items-center gap-2 px-4 py-2 rounded-md bg-[#181818] border border-[#3a3a3a] text-sm text-[#e0e0e0] hover:bg-[#222222] transition-colors">
+                        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                        </svg>
+                        <span class="hidden md:block font-bengali">রেজিস্টার</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex items-center justify-center min-h-[calc(100vh-4rem)] py-12 px-4">
+        <div class="w-full max-w-md">
+            
+            <!-- Register Form Card -->
+            <div class="bg-black border border-gray-800 rounded-2xl p-8">
+                
+                <!-- Step 1: Email/Phone Input -->
+                <div id="step1" class="step active">
+                    <h2 class="text-2xl font-bold text-white mb-2 text-center font-bengali">রেজিস্টার</h2>
+                    <p class="text-sm text-gray-400 text-center mb-8 font-bengali">
+                        এখনই যোগদান করুন এবং আমাদের এক্সক্লুসিভ ডিজাইন, বিশেষ অফার এবং নতুন আগতদের আবিষ্কারে প্রথম হন!
+                    </p>
+                    
+                    <form id="step1Form" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2 font-bengali">ইমেইল অথবা ফোন নম্বর</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <input type="text" id="emailOrPhone" placeholder="example@email.com অথবা +8801XXXXXXXXX" class="form-input w-full pl-12 pr-4 py-3 bg-[#111111] border border-gray-800 rounded-xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-accent-teal transition-colors">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="w-full py-4 bg-white text-black rounded-xl font-semibold text-sm flex items-center justify-center gap-2 hover:bg-gray-100 transition-colors font-bengali">
+                            পরবর্তী
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Step 2: Verification Code -->
+                <div id="step2" class="step">
+                    <h2 class="text-2xl font-bold text-white mb-2 text-center font-bengali">যাচাইকরণ কোড</h2>
+                    <p class="text-sm text-gray-400 text-center mb-2 font-bengali">
+                        আমরা একটি যাচাইকরণ কোড পাঠিয়েছি
+                    </p>
+                    <p id="verificationSentTo" class="text-sm text-accent-teal text-center mb-8 font-bengali">
+                        example@email.com
+                    </p>
+                    
+                    <form id="step2Form" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-4 text-center font-bengali">কোড লিখুন</label>
+                            <div class="flex items-center justify-center gap-3">
+                                <input type="text" id="code1" maxlength="1" class="verification-input bg-[#111111] border border-gray-800 rounded-xl text-white focus:outline-none focus:border-accent-teal transition-colors" oninput="moveToNext(this, 'code2')">
+                                <input type="text" id="code2" maxlength="1" class="verification-input bg-[#111111] border border-gray-800 rounded-xl text-white focus:outline-none focus:border-accent-teal transition-colors" oninput="moveToNext(this, 'code3')">
+                                <input type="text" id="code3" maxlength="1" class="verification-input bg-[#111111] border border-gray-800 rounded-xl text-white focus:outline-none focus:border-accent-teal transition-colors" oninput="moveToNext(this, 'code4')">
+                                <input type="text" id="code4" maxlength="1" class="verification-input bg-[#111111] border border-gray-800 rounded-xl text-white focus:outline-none focus:border-accent-teal transition-colors" oninput="moveToNext(this, 'code5')">
+                                <input type="text" id="code5" maxlength="1" class="verification-input bg-[#111111] border border-gray-800 rounded-xl text-white focus:outline-none focus:border-accent-teal transition-colors" oninput="moveToNext(this, 'code6')">
+                                <input type="text" id="code6" maxlength="1" class="verification-input bg-[#111111] border border-gray-800 rounded-xl text-white focus:outline-none focus:border-accent-teal transition-colors">
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="button" onclick="resendCode()" class="text-sm text-accent-teal hover:underline font-bengali">
+                                কোড পুনরায় পাঠান
+                            </button>
+                        </div>
+                        
+                        <button type="submit" class="w-full py-4 bg-white text-black rounded-xl font-semibold text-sm flex items-center justify-center gap-2 hover:bg-gray-100 transition-colors font-bengali">
+                            পরবর্তী
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Step 3: Name Input -->
+                <div id="step3" class="step">
+                    <h2 class="text-2xl font-bold text-white mb-2 text-center font-bengali">আপনার নাম দিন</h2>
+                    <p class="text-sm text-gray-400 text-center mb-8 font-bengali">
+                        আপনার সম্পূর্ণ নাম লিখুন
+                    </p>
+                    
+                    <form id="step3Form" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2 font-bengali">পুরো নাম</label>
+                            <input type="text" id="fullName" placeholder="আপনার নাম লিখুন" class="form-input w-full px-4 py-3 bg-[#111111] border border-gray-800 rounded-xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-accent-teal transition-colors">
+                        </div>
+                        
+                        <button type="submit" class="w-full py-4 bg-white text-black rounded-xl font-semibold text-sm flex items-center justify-center gap-2 hover:bg-gray-100 transition-colors font-bengali">
+                            অ্যাকাউন্ট তৈরি করুন
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Step 4: Success -->
+                <div id="step4" class="step">
+                    <div class="text-center">
+                        <div class="success-icon w-20 h-20 mx-auto mb-6 rounded-full bg-accent-green flex items-center justify-center">
+                            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold text-white mb-2 font-bengali">অ্যাকাউন্ট তৈরি হয়েছে!</h2>
+                        <p class="text-sm text-gray-400 mb-8 font-bengali">
+                            আপনার অ্যাকাউন্ট সফলভাবে তৈরি করা হয়েছে
+                        </p>
+                        
+                        <a href="index.html" class="inline-block w-full py-4 bg-white text-black rounded-xl font-semibold text-sm hover:bg-gray-100 transition-colors font-bengali">
+                            শুরু করুন
+                        </a>
+                    </div>
+                </div>
+                
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-6 text-sm text-gray-400">
+                    <a href="index.html" class="hover:text-white transition-colors">Home</a>
+                    <a href="#" class="hover:text-white transition-colors">Shop</a>
+                    <a href="#" class="hover:text-white transition-colors">Contact</a>
+                    <a href="cart.html" class="hover:text-white transition-colors">Cart</a>
+                </div>
+                <p class="text-sm text-gray-400">Follow Us</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        let currentStep = 1;
+        let userEmailOrPhone = '';
+        let verificationCode = '123456'; // Mock code
+
+        // Move to next input in verification code
+        function moveToNext(current, nextId) {
+            if (current.value.length === 1) {
+                const nextInput = document.getElementById(nextId);
+                if (nextInput) {
+                    nextInput.focus();
+                }
+            }
+        }
+
+        // Switch step
+        function switchStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+            });
+            document.getElementById('step' + stepNumber).classList.add('active');
+            currentStep = stepNumber;
+        }
+
+        // Step 1: Email/Phone
+        document.getElementById('step1Form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const emailOrPhone = document.getElementById('emailOrPhone').value.trim();
+            
+            if (!emailOrPhone) {
+                alert('অনুগ্রহ করে ইমেইল অথবা ফোন নম্বর লিখুন');
+                return;
+            }
+            
+            userEmailOrPhone = emailOrPhone;
+            document.getElementById('verificationSentTo').textContent = emailOrPhone;
+            
+            // Simulate sending verification code
+            switchStep(2);
+        });
+
+        // Step 2: Verification Code
+        document.getElementById('step2Form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const code1 = document.getElementById('code1').value;
+            const code2 = document.getElementById('code2').value;
+            const code3 = document.getElementById('code3').value;
+            const code4 = document.getElementById('code4').value;
+            const code5 = document.getElementById('code5').value;
+            const code6 = document.getElementById('code6').value;
+            
+            const enteredCode = code1 + code2 + code3 + code4 + code5 + code6;
+            
+            if (enteredCode.length !== 6) {
+                alert('অনুগ্রহ করে সম্পূর্ণ কোড লিখুন');
+                return;
+            }
+            
+            // In real app, verify code with server
+            // For demo, accept any 6-digit code
+            switchStep(3);
+        });
+
+        // Step 3: Name
+        document.getElementById('step3Form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('fullName').value.trim();
+            
+            if (!fullName) {
+                alert('অনুগ্রহ করে আপনার নাম লিখুন');
+                return;
+            }
+            
+            // Save user data
+            localStorage.setItem('esfitt_user', JSON.stringify({
+                emailOrPhone: userEmailOrPhone,
+                name: fullName
+            }));
+            
+            switchStep(4);
+        });
+
+        // Resend Code
+        function resendCode() {
+            alert('যাচাইকরণ কোড পুনরায় পাঠানো হয়েছে');
+        }
+
+        // Auto-focus first verification input
+        document.addEventListener('DOMContentLoaded', function() {
+            // Focus first code input when step 2 is shown
+            const observer = new MutationObserver(function(mutations) {
+                if (document.getElementById('step2').classList.contains('active')) {
+                    document.getElementById('code1').focus();
+                }
+            });
+            
+            observer.observe(document.getElementById('step2'), {
+                attributes: true,
+                attributeFilter: ['class']
+            });
+        });
+    </script>
+
+</body>
+</html>

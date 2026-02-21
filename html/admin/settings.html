@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | ES FITT Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { light: '#ffffff', dark: '#0a0a0a' },
+                        accent: { green: '#22c55e', blue: '#3b82f6', teal: '#14b8a6', red: '#ef4444', orange: '#f97316', purple: '#8b5cf6' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-link { transition: all 0.2s ease; }
+        .sidebar-link:hover, .sidebar-link.active { background: rgba(20, 184, 166, 0.1); color: #14b8a6; }
+        .toggle-checkbox:checked { right: 0; border-color: #14b8a6; }
+        .toggle-checkbox:checked + .toggle-label { background-color: #14b8a6; }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-[#0a0a0a] text-gray-900 dark:text-white min-h-screen">
+    
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed lg:relative inset-y-0 left-0 z-50 w-64 bg-white dark:bg-[#111111] border-r border-gray-200 dark:border-[#1a1a1a] transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+            <div class="flex items-center gap-3 px-6 h-16 border-b border-gray-200 dark:border-[#1a1a1a]">
+                <div class="w-8 h-8 bg-accent-teal rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-sm">ES</span>
+                </div>
+                <div>
+                    <h1 class="text-black dark:text-white font-bold text-lg leading-none">ES FITT</h1>
+                    <span class="text-accent-teal text-[10px] uppercase tracking-wider">Admin Panel</span>
+                </div>
+            </div>
+            
+            <nav class="p-4 space-y-1">
+                <a href="index.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    Dashboard
+                </a>
+                <a href="orders.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                    Orders
+                </a>
+                <a href="products.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                    Products
+                </a>
+                <a href="categories.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+                    Categories
+                </a>
+                <a href="customers.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    Customers
+                </a>
+                <a href="analytics.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    Analytics
+                </a>
+                <a href="live-chat.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                    Live Chat
+                </a>
+                <a href="coupons.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+                    Coupons
+                </a>
+                <a href="reviews.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
+                    Reviews
+                </a>
+                <div class="pt-4 mt-4 border-t border-gray-200 dark:border-[#1a1a1a]">
+                    <a href="settings.html" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        Settings
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200 dark:border-[#1a1a1a]">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-accent-teal flex items-center justify-center text-white font-semibold">A</div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-black dark:text-white truncate">Admin User</p>
+                        <p class="text-xs text-gray-500 truncate">admin@esfitt.com</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="h-16 bg-white dark:bg-[#111111] border-b border-gray-200 dark:border-[#1a1a1a] flex items-center justify-between px-4 lg:px-6">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-[#1a1a1a]">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                    <h2 class="text-xl font-bold text-black dark:text-white">Settings</h2>
+                </div>
+                <button onclick="toggleDarkMode()" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-[#1a1a1a]">
+                    <svg class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
+                    <svg class="w-5 h-5 block dark:hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                </button>
+            </header>
+            
+            <!-- Content -->
+            <main class="flex-1 overflow-y-auto p-4 lg:p-6">
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <!-- Store Settings -->
+                    <div class="bg-white dark:bg-[#111111] rounded-2xl border border-gray-200 dark:border-[#1a1a1a] overflow-hidden">
+                        <div class="p-5 border-b border-gray-200 dark:border-[#1a1a1a]">
+                            <h3 class="text-lg font-semibold text-black dark:text-white">Store Settings</h3>
+                            <p class="text-sm text-gray-500">Manage your store information</p>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Store Name</label>
+                                    <input type="text" value="ES FITT" class="w-full px-4 py-3 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Contact Email</label>
+                                    <input type="email" value="support@esfitt.com" class="w-full px-4 py-3 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Phone Number</label>
+                                    <input type="text" value="+880 1234-567890" class="w-full px-4 py-3 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Currency</label>
+                                    <select class="w-full px-4 py-3 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none">
+                                        <option>BDT (৳)</option>
+                                        <option>USD ($)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Store Address</label>
+                                <textarea rows="2" class="w-full px-4 py-3 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none resize-none">123 Fashion Street, Dhaka, Bangladesh</textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Shipping Settings -->
+                    <div class="bg-white dark:bg-[#111111] rounded-2xl border border-gray-200 dark:border-[#1a1a1a] overflow-hidden">
+                        <div class="p-5 border-b border-gray-200 dark:border-[#1a1a1a]">
+                            <h3 class="text-lg font-semibold text-black dark:text-white">Shipping Settings</h3>
+                            <p class="text-sm text-gray-500">Configure delivery options</p>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Inside Dhaka (৳)</label>
+                                    <input type="number" value="60" class="w-full px-4 py-3 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Outside Dhaka (৳)</label>
+                                    <input type="number" value="120" class="w-full px-4 py-3 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none">
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-[#0f0f0f] rounded-xl">
+                                <div>
+                                    <p class="text-sm font-medium text-black dark:text-white">Free Shipping Threshold</p>
+                                    <p class="text-xs text-gray-500">Orders above ৳2000 get free shipping</p>
+                                </div>
+                                <input type="number" value="2000" class="w-24 px-3 py-2 bg-white dark:bg-[#1a1a1a] rounded-lg border border-gray-200 dark:border-[#333333] text-sm">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Settings -->
+                    <div class="bg-white dark:bg-[#111111] rounded-2xl border border-gray-200 dark:border-[#1a1a1a] overflow-hidden">
+                        <div class="p-5 border-b border-gray-200 dark:border-[#1a1a1a]">
+                            <h3 class="text-lg font-semibold text-black dark:text-white">Payment Methods</h3>
+                            <p class="text-sm text-gray-500">Enable or disable payment options</p>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-[#0f0f0f] rounded-xl">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center">
+                                        <span class="text-orange-600 font-bold text-xs">COD</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-black dark:text-white">Cash on Delivery</p>
+                                        <p class="text-xs text-gray-500">Accept cash payments on delivery</p>
+                                    </div>
+                                </div>
+                                <div class="relative inline-block w-12 h-6 align-middle select-none">
+                                    <input type="checkbox" checked class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-gray-300 appearance-none cursor-pointer transition-all duration-200"/>
+                                    <label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-[#0f0f0f] rounded-xl">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-pink-100 dark:bg-pink-900/30 flex items-center justify-center">
+                                        <span class="text-pink-600 font-bold text-xs">bK</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-black dark:text-white">bKash</p>
+                                        <p class="text-xs text-gray-500">Mobile wallet payments</p>
+                                    </div>
+                                </div>
+                                <div class="relative inline-block w-12 h-6 align-middle select-none">
+                                    <input type="checkbox" checked class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-gray-300 appearance-none cursor-pointer transition-all duration-200"/>
+                                    <label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-[#0f0f0f] rounded-xl">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center">
+                                        <span class="text-orange-500 font-bold text-xs">N</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-black dark:text-white">Nagad</p>
+                                        <p class="text-xs text-gray-500">Digital payment service</p>
+                                    </div>
+                                </div>
+                                <div class="relative inline-block w-12 h-6 align-middle select-none">
+                                    <input type="checkbox" checked class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-gray-300 appearance-none cursor-pointer transition-all duration-200"/>
+                                    <label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Notification Settings -->
+                    <div class="bg-white dark:bg-[#111111] rounded-2xl border border-gray-200 dark:border-[#1a1a1a] overflow-hidden">
+                        <div class="p-5 border-b border-gray-200 dark:border-[#1a1a1a]">
+                            <h3 class="text-lg font-semibold text-black dark:text-white">Notifications</h3>
+                            <p class="text-sm text-gray-500">Manage notification preferences</p>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-black dark:text-white">New Order Notifications</p>
+                                    <p class="text-xs text-gray-500">Get notified when a new order is placed</p>
+                                </div>
+                                <div class="relative inline-block w-12 h-6 align-middle select-none">
+                                    <input type="checkbox" checked class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-gray-300 appearance-none cursor-pointer transition-all duration-200"/>
+                                    <label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-black dark:text-white">Low Stock Alerts</p>
+                                    <p class="text-xs text-gray-500">Alert when product stock is below threshold</p>
+                                </div>
+                                <div class="relative inline-block w-12 h-6 align-middle select-none">
+                                    <input type="checkbox" checked class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-gray-300 appearance-none cursor-pointer transition-all duration-200"/>
+                                    <label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-black dark:text-white">Customer Reviews</p>
+                                    <p class="text-xs text-gray-500">Get notified for new product reviews</p>
+                                </div>
+                                <div class="relative inline-block w-12 h-6 align-middle select-none">
+                                    <input type="checkbox" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-gray-300 appearance-none cursor-pointer transition-all duration-200"/>
+                                    <label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Admin Account -->
+                    <div class="bg-white dark:bg-[#111111] rounded-2xl border border-gray-200 dark:border-[#1a1a1a] overflow-hidden">
+                        <div class="p-5 border-b border-gray-200 dark:border-[#1a1a1a]">
+                            <h3 class="text-lg font-semibold text-black dark:text-white">Admin Account</h3>
+                            <p class="text-sm text-gray-500">Manage your account settings</p>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 rounded-full bg-accent-teal flex items-center justify-center text-white text-2xl font-bold">A</div>
+                                <div>
+                                    <button class="px-4 py-2 bg-gray-100 dark:bg-[#1a1a1a] rounded-lg text-sm font-medium hover:bg-gray-200 dark:hover:bg-[#252525]">Change Avatar</button>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Full Name</label>
+                                    <input type="text" value="Admin User" class="w-full px-4 py-3 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Email</label>
+                                    <input type="email" value="admin@esfitt.com" class="w-full px-4 py-3 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Change Password</label>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <input type="password" placeholder="Current Password" class="w-full px-4 py-3 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none">
+                                    <input type="password" placeholder="New Password" class="w-full px-4 py-3 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Save Button -->
+                    <div class="flex justify-end gap-3">
+                        <button class="px-6 py-3 border border-gray-300 dark:border-[#333333] rounded-xl text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#1a1a1a]">Cancel</button>
+                        <button class="px-6 py-3 bg-accent-teal text-white rounded-xl text-sm font-medium hover:bg-accent-teal/90">Save Changes</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); }
+        function toggleDarkMode() { document.documentElement.classList.toggle('dark'); }
+    </script>
+</body>
+</html>

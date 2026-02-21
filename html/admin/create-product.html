@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Product | ES FITT Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { light: '#ffffff', dark: '#0a0a0a' },
+                        accent: { green: '#22c55e', blue: '#3b82f6', teal: '#14b8a6', red: '#ef4444', orange: '#f97316', purple: '#8b5cf6' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-link { transition: all 0.2s ease; }
+        .sidebar-link:hover, .sidebar-link.active { background: rgba(20, 184, 166, 0.1); color: #14b8a6; }
+        .image-upload-area { transition: all 0.3s ease; }
+        .image-upload-area:hover { border-color: #14b8a6; background: rgba(20, 184, 166, 0.05); }
+        .color-picker { cursor: pointer; }
+        .toggle-checkbox:checked { right: 0; border-color: #14b8a6; }
+        .toggle-checkbox:checked + .toggle-label { background-color: #14b8a6; }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-[#0a0a0a] text-gray-900 dark:text-white min-h-screen">
+    
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed lg:relative inset-y-0 left-0 z-50 w-64 bg-white dark:bg-[#111111] border-r border-gray-200 dark:border-[#1a1a1a] transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+            <div class="flex items-center gap-3 px-6 h-16 border-b border-gray-200 dark:border-[#1a1a1a]">
+                <div class="w-8 h-8 bg-accent-teal rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-sm">ES</span>
+                </div>
+                <div>
+                    <h1 class="text-black dark:text-white font-bold text-lg leading-none">ES FITT</h1>
+                    <span class="text-accent-teal text-[10px] uppercase tracking-wider">Admin Panel</span>
+                </div>
+            </div>
+            
+            <nav class="p-4 space-y-1">
+                <a href="index.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    Dashboard
+                </a>
+                <a href="orders.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                    Orders
+                </a>
+                <a href="products.html" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                    Products
+                </a>
+                <a href="categories.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+                    Categories
+                </a>
+                <a href="customers.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    Customers
+                </a>
+                <a href="analytics.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    Analytics
+                </a>
+                <a href="live-chat.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                    Live Chat
+                </a>
+                <a href="coupons.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+                    Coupons
+                </a>
+                <a href="reviews.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
+                    Reviews
+                </a>
+                <div class="pt-4 mt-4 border-t border-gray-200 dark:border-[#1a1a1a]">
+                    <a href="settings.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        Settings
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200 dark:border-[#1a1a1a]">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-accent-teal flex items-center justify-center text-white font-semibold">A</div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-black dark:text-white truncate">Admin User</p>
+                        <p class="text-xs text-gray-500 truncate">admin@esfitt.com</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="h-16 bg-white dark:bg-[#111111] border-b border-gray-200 dark:border-[#1a1a1a] flex items-center justify-between px-4 lg:px-6">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-[#1a1a1a]">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                    <div class="flex items-center gap-3">
+                        <a href="products.html" class="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        </a>
+                        <h2 class="text-xl font-bold text-black dark:text-white">Create New Product</h2>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-[#1a1a1a]">
+                        <svg class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
+                        <svg class="w-5 h-5 block dark:hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Content -->
+            <main class="flex-1 overflow-y-auto p-4 lg:p-6">
+                <form class="max-w-6xl mx-auto space-y-6">
+                    <!-- Basic Information -->
+                    <div class="bg-white dark:bg-[#111111] rounded-2xl border border-gray-200 dark:border-[#1a1a1a] overflow-hidden">
+                        <div class="p-5 border-b border-gray-200 dark:border-[#1a1a1a]">
+                            <h3 class="text-lg font-semibold text-black dark:text-white">Basic Information</h3>
+                            <p class="text-sm text-gray-500">Enter product name, SKU, and description</p>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Product Name *</label>
+                                    <input type="text" required class="w-full px-4 py-3 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none focus:ring-2 focus:ring-accent-teal" placeholder="e.g., Mens Premium T-Shirt">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">SKU (Stock Keeping Unit) *</label>
+                                    <input type="text" required class="w-full px-4 py-3 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none focus:ring-2 focus:ring-accent-teal" placeholder="e.g., ES-TS-001">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Category *</label>
+                                <select required class="w-full px-4 py-3 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none focus:ring-2 focus:ring-accent-teal">
+                                    <option value="">Select Category</option>
+                                    <option>T-Shirts</option>
+                                    <option>Polo Shirts</option>
+                                    <option>Hoodies</option>
+                                    <option>Tank Tops</option>
+                                    <option>Long Sleeves</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Short Description *</label>
+                                <textarea rows="2" required class="w-full px-4 py-3 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none resize-none focus:ring-2 focus:ring-accent-teal" placeholder="Brief product description (appears in product cards)"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Full Description *</label>
+                                <textarea rows="6" required class="w-full px-4 py-3 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none resize-none focus:ring-2 focus:ring-accent-teal" placeholder="Detailed product description with features, fabric details, etc."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pricing -->
+                    <div class="bg-white dark:bg-[#111111] rounded-2xl border border-gray-200 dark:border-[#1a1a1a] overflow-hidden">
+                        <div class="p-5 border-b border-gray-200 dark:border-[#1a1a1a]">
+                            <h3 class="text-lg font-semibold text-black dark:text-white">Pricing</h3>
+                            <p class="text-sm text-gray-500">Set product pricing and discount</p>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Regular Price (৳) *</label>
+                                    <input type="number" required min="0" step="0.01" class="w-full px-4 py-3 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none focus:ring-2 focus:ring-accent-teal" placeholder="900.00">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Sale Price (৳)</label>
+                                    <input type="number" min="0" step="0.01" class="w-full px-4 py-3 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none focus:ring-2 focus:ring-accent-teal" placeholder="720.00">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Discount (%)</label>
+                                    <input type="number" min="0" max="100" readonly class="w-full px-4 py-3 bg-gray-50 dark:bg-[#0f0f0f] rounded-xl border-none outline-none text-gray-500" placeholder="Auto-calculated">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Images -->
+                    <div class="bg-white dark:bg-[#111111] rounded-2xl border border-gray-200 dark:border-[#1a1a1a] overflow-hidden">
+                        <div class="p-5 border-b border-gray-200 dark:border-[#1a1a1a]">
+                            <h3 class="text-lg font-semibold text-black dark:text-white">Product Images</h3>
+                            <p class="text-sm text-gray-500">Upload product images (Main image + thumbnails)</p>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <!-- Main Image -->
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Main Image *</label>
+                                <div class="image-upload-area border-2 border-dashed border-gray-300 dark:border-[#333333] rounded-xl p-8 text-center">
+                                    <input type="file" id="mainImage" accept="image/*" class="hidden" onchange="previewMainImage(this)">
+                                    <label for="mainImage" class="cursor-pointer">
+                                        <svg class="w-12 h-12 mx-auto text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                        </svg>
+                                        <p class="text-sm text-gray-500">Click to upload main product image</p>
+                                        <p class="text-xs text-gray-400 mt-1">Recommended: 800x1000px</p>
+                                    </label>
+                                    <div id="mainImagePreview" class="hidden mt-4">
+                                        <img id="mainImagePreviewImg" class="max-w-full h-64 mx-auto rounded-xl object-cover">
+                                        <button type="button" onclick="removeMainImage()" class="mt-2 text-sm text-accent-red hover:underline">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Gallery Images -->
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Gallery Images (Up to 6)</label>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                                    <div class="image-upload-area border-2 border-dashed border-gray-300 dark:border-[#333333] rounded-xl aspect-square flex items-center justify-center cursor-pointer" onclick="document.getElementById('galleryImage1').click()">
+                                        <input type="file" id="galleryImage1" accept="image/*" class="hidden" onchange="previewGalleryImage(this, 1)">
+                                        <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="image-upload-area border-2 border-dashed border-gray-300 dark:border-[#333333] rounded-xl aspect-square flex items-center justify-center cursor-pointer" onclick="document.getElementById('galleryImage2').click()">
+                                        <input type="file" id="galleryImage2" accept="image/*" class="hidden" onchange="previewGalleryImage(this, 2)">
+                                        <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="image-upload-area border-2 border-dashed border-gray-300 dark:border-[#333333] rounded-xl aspect-square flex items-center justify-center cursor-pointer" onclick="document.getElementById('galleryImage3').click()">
+                                        <input type="file" id="galleryImage3" accept="image/*" class="hidden" onchange="previewGalleryImage(this, 3)">
+                                        <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="image-upload-area border-2 border-dashed border-gray-300 dark:border-[#333333] rounded-xl aspect-square flex items-center justify-center cursor-pointer" onclick="document.getElementById('galleryImage4').click()">
+                                        <input type="file" id="galleryImage4" accept="image/*" class="hidden" onchange="previewGalleryImage(this, 4)">
+                                        <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="image-upload-area border-2 border-dashed border-gray-300 dark:border-[#333333] rounded-xl aspect-square flex items-center justify-center cursor-pointer" onclick="document.getElementById('galleryImage5').click()">
+                                        <input type="file" id="galleryImage5" accept="image/*" class="hidden" onchange="previewGalleryImage(this, 5)">
+                                        <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="image-upload-area border-2 border-dashed border-gray-300 dark:border-[#333333] rounded-xl aspect-square flex items-center justify-center cursor-pointer" onclick="document.getElementById('galleryImage6').click()">
+                                        <input type="file" id="galleryImage6" accept="image/*" class="hidden" onchange="previewGalleryImage(this, 6)">
+                                        <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Colors & Variants -->
+                    <div class="bg-white dark:bg-[#111111] rounded-2xl border border-gray-200 dark:border-[#1a1a1a] overflow-hidden">
+                        <div class="p-5 border-b border-gray-200 dark:border-[#1a1a1a]">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-black dark:text-white">Colors & Variants</h3>
+                                    <p class="text-sm text-gray-500">Add product colors with color codes</p>
+                                </div>
+                                <button type="button" onclick="addColorVariant()" class="px-4 py-2 bg-accent-teal text-white rounded-xl text-sm font-medium hover:bg-accent-teal/90 flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                                    Add Color
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div id="colorVariants" class="space-y-4">
+                                <!-- Color variant will be added here dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Size & Stock Management -->
+                    <div class="bg-white dark:bg-[#111111] rounded-2xl border border-gray-200 dark:border-[#1a1a1a] overflow-hidden">
+                        <div class="p-5 border-b border-gray-200 dark:border-[#1a1a1a]">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-black dark:text-white">Size & Stock Management</h3>
+                                    <p class="text-sm text-gray-500">Add sizes with stock quantities</p>
+                                </div>
+                                <button type="button" onclick="addSizeVariant()" class="px-4 py-2 bg-accent-teal text-white rounded-xl text-sm font-medium hover:bg-accent-teal/90 flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                                    Add Size
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div id="sizeVariants" class="space-y-4">
+                                <!-- Size variants will be added here dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Features -->
+                    <div class="bg-white dark:bg-[#111111] rounded-2xl border border-gray-200 dark:border-[#1a1a1a] overflow-hidden">
+                        <div class="p-5 border-b border-gray-200 dark:border-[#1a1a1a]">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-black dark:text-white">Product Features</h3>
+                                    <p class="text-sm text-gray-500">Add product features and specifications</p>
+                                </div>
+                                <button type="button" onclick="addFeature()" class="px-4 py-2 bg-accent-teal text-white rounded-xl text-sm font-medium hover:bg-accent-teal/90 flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                                    Add Feature
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div id="productFeatures" class="space-y-4">
+                                <!-- Product features will be added here dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Status & Visibility -->
+                    <div class="bg-white dark:bg-[#111111] rounded-2xl border border-gray-200 dark:border-[#1a1a1a] overflow-hidden">
+                        <div class="p-5 border-b border-gray-200 dark:border-[#1a1a1a]">
+                            <h3 class="text-lg font-semibold text-black dark:text-white">Status & Visibility</h3>
+                            <p class="text-sm text-gray-500">Control product visibility and status</p>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-black dark:text-white">Product Status</p>
+                                    <p class="text-xs text-gray-500">Set product as active or draft</p>
+                                </div>
+                                <select class="px-4 py-2 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none focus:ring-2 focus:ring-accent-teal">
+                                    <option>Active</option>
+                                    <option>Draft</option>
+                                    <option>Out of Stock</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-black dark:text-white">Featured Product</p>
+                                    <p class="text-xs text-gray-500">Show on homepage featured section</p>
+                                </div>
+                                <label class="relative inline-block w-12 h-6 align-middle select-none">
+                                    <input type="checkbox" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-gray-300 appearance-none cursor-pointer transition-all duration-200"/>
+                                    <label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="flex justify-end gap-3 pb-6">
+                        <a href="products.html" class="px-6 py-3 border border-gray-300 dark:border-[#333333] rounded-xl text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#1a1a1a]">Cancel</a>
+                        <button type="button" class="px-6 py-3 bg-gray-200 dark:bg-[#1a1a1a] text-gray-700 dark:text-gray-300 rounded-xl text-sm font-medium hover:bg-gray-300 dark:hover:bg-[#252525]">Save as Draft</button>
+                        <button type="submit" class="px-6 py-3 bg-accent-teal text-white rounded-xl text-sm font-medium hover:bg-accent-teal/90">Create Product</button>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        let colorVariantCount = 0;
+        let sizeVariantCount = 0;
+        let featureCount = 0;
+        
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); }
+        function toggleDarkMode() { document.documentElement.classList.toggle('dark'); }
+        
+        function previewMainImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('mainImagePreviewImg').src = e.target.result;
+                    document.getElementById('mainImagePreview').classList.remove('hidden');
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        
+        function removeMainImage() {
+            document.getElementById('mainImage').value = '';
+            document.getElementById('mainImagePreview').classList.add('hidden');
+        }
+        
+        function previewGalleryImage(input, index) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const container = input.closest('.image-upload-area');
+                    container.innerHTML = `
+                        <div class="relative w-full h-full">
+                            <img src="${e.target.result}" class="w-full h-full object-cover rounded-xl">
+                            <button type="button" onclick="removeGalleryImage(${index})" class="absolute top-2 right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center text-xs hover:bg-red-600">
+                                ×
+                            </button>
+                        </div>
+                    `;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        
+        function removeGalleryImage(index) {
+            const input = document.getElementById(`galleryImage${index}`);
+            const container = input.closest('.image-upload-area');
+            container.innerHTML = `
+                <input type="file" id="galleryImage${index}" accept="image/*" class="hidden" onchange="previewGalleryImage(this, ${index})">
+                <svg class="w-8 h-8 text-gray-400 cursor-pointer" fill="none" stroke="currentColor" viewBox="0 0 24 24" onclick="document.getElementById('galleryImage${index}').click()">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                </svg>
+            `;
+        }
+        
+        function addColorVariant() {
+            colorVariantCount++;
+            const container = document.getElementById('colorVariants');
+            const variantDiv = document.createElement('div');
+            variantDiv.className = 'p-4 bg-gray-50 dark:bg-[#0f0f0f] rounded-xl border border-gray-200 dark:border-[#1a1a1a]';
+            variantDiv.innerHTML = `
+                <div class="flex items-start justify-between mb-4">
+                    <h4 class="text-sm font-semibold text-black dark:text-white">Color Variant ${colorVariantCount}</h4>
+                    <button type="button" onclick="removeColorVariant(this)" class="text-accent-red hover:text-accent-red/80">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Color Name *</label>
+                        <input type="text" required class="w-full px-4 py-2.5 bg-white dark:bg-[#1a1a1a] rounded-lg border-none outline-none focus:ring-2 focus:ring-accent-teal" placeholder="e.g., Black, Navy Blue">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Color Code (HEX) *</label>
+                        <div class="flex items-center gap-2">
+                            <input type="color" class="w-12 h-12 rounded-lg border-2 border-gray-300 dark:border-[#333333] cursor-pointer color-picker" value="#000000">
+                            <input type="text" required pattern="^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$" class="flex-1 px-4 py-2.5 bg-white dark:bg-[#1a1a1a] rounded-lg border-none outline-none focus:ring-2 focus:ring-accent-teal font-mono" placeholder="#000000" value="#000000">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Color Image (Optional)</label>
+                    <div class="border-2 border-dashed border-gray-300 dark:border-[#333333] rounded-lg p-4 text-center">
+                        <input type="file" accept="image/*" class="hidden" id="colorImage${colorVariantCount}" onchange="previewColorImage(this, ${colorVariantCount})">
+                        <label for="colorImage${colorVariantCount}" class="cursor-pointer">
+                            <svg class="w-8 h-8 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <p class="text-xs text-gray-500">Click to upload color swatch</p>
+                        </label>
+                        <div id="colorImagePreview${colorVariantCount}" class="hidden mt-2">
+                            <img id="colorImagePreviewImg${colorVariantCount}" class="w-20 h-20 mx-auto rounded-lg object-cover">
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(variantDiv);
+            
+            // Sync color picker with text input
+            const colorPicker = variantDiv.querySelector('input[type="color"]');
+            const colorInput = variantDiv.querySelector('input[type="text"]');
+            colorPicker.addEventListener('input', function() {
+                colorInput.value = this.value.toUpperCase();
+            });
+            colorInput.addEventListener('input', function() {
+                if (/^#[0-9A-F]{6}$/i.test(this.value)) {
+                    colorPicker.value = this.value;
+                }
+            });
+        }
+        
+        function removeColorVariant(button) {
+            button.closest('.p-4').remove();
+        }
+        
+        function previewColorImage(input, index) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById(`colorImagePreviewImg${index}`).src = e.target.result;
+                    document.getElementById(`colorImagePreview${index}`).classList.remove('hidden');
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        
+        // Calculate discount percentage
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            if (input.placeholder && (input.placeholder.includes('Regular') || input.placeholder.includes('Sale'))) {
+                input.addEventListener('input', calculateDiscount);
+            }
+        });
+        
+        function calculateDiscount() {
+            const regularPriceInput = document.querySelector('input[placeholder="900.00"]');
+            const salePriceInput = document.querySelector('input[placeholder="720.00"]');
+            const discountInput = document.querySelector('input[placeholder="Auto-calculated"]');
+            
+            if (regularPriceInput && salePriceInput && discountInput) {
+                const regularPrice = parseFloat(regularPriceInput.value || 0);
+                const salePrice = parseFloat(salePriceInput.value || 0);
+                if (regularPrice > 0 && salePrice > 0) {
+                    const discount = ((regularPrice - salePrice) / regularPrice * 100).toFixed(0);
+                    discountInput.value = discount + '%';
+                }
+            }
+        }
+        
+        function addSizeVariant() {
+            sizeVariantCount++;
+            const container = document.getElementById('sizeVariants');
+            const variantDiv = document.createElement('div');
+            variantDiv.className = 'p-4 bg-gray-50 dark:bg-[#0f0f0f] rounded-xl border border-gray-200 dark:border-[#1a1a1a]';
+            variantDiv.innerHTML = `
+                <div class="flex items-start justify-between mb-4">
+                    <h4 class="text-sm font-semibold text-black dark:text-white">Size Variant ${sizeVariantCount}</h4>
+                    <button type="button" onclick="removeSizeVariant(this)" class="text-accent-red hover:text-accent-red/80">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Size Label *</label>
+                        <input type="text" required class="w-full px-4 py-2.5 bg-white dark:bg-[#1a1a1a] rounded-lg border-none outline-none focus:ring-2 focus:ring-accent-teal" placeholder="e.g., S, M, L, XL, 2XL">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Size Measurement</label>
+                        <input type="text" class="w-full px-4 py-2.5 bg-white dark:bg-[#1a1a1a] rounded-lg border-none outline-none focus:ring-2 focus:ring-accent-teal" placeholder="e.g., 36&quot;, 38&quot;">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Stock Quantity *</label>
+                        <input type="number" required min="0" class="w-full px-4 py-2.5 bg-white dark:bg-[#1a1a1a] rounded-lg border-none outline-none focus:ring-2 focus:ring-accent-teal" placeholder="0">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Low Stock Alert</label>
+                        <input type="number" min="0" class="w-full px-4 py-2.5 bg-white dark:bg-[#1a1a1a] rounded-lg border-none outline-none focus:ring-2 focus:ring-accent-teal" placeholder="10" value="10">
+                    </div>
+                </div>
+            `;
+            container.appendChild(variantDiv);
+        }
+        
+        function removeSizeVariant(button) {
+            button.closest('.p-4').remove();
+        }
+        
+        function addFeature() {
+            featureCount++;
+            const container = document.getElementById('productFeatures');
+            const featureDiv = document.createElement('div');
+            featureDiv.className = 'p-4 bg-gray-50 dark:bg-[#0f0f0f] rounded-xl border border-gray-200 dark:border-[#1a1a1a]';
+            featureDiv.innerHTML = `
+                <div class="flex items-start justify-between mb-4">
+                    <h4 class="text-sm font-semibold text-black dark:text-white">Feature ${featureCount}</h4>
+                    <button type="button" onclick="removeFeature(this)" class="text-accent-red hover:text-accent-red/80">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    </button>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Feature Description *</label>
+                    <textarea rows="2" required class="w-full px-4 py-2.5 bg-white dark:bg-[#1a1a1a] rounded-lg border-none outline-none resize-none focus:ring-2 focus:ring-accent-teal" placeholder="e.g., Organic Ringspun Combed Compact Cotton, 100% Cotton, Regular fit, Crew Neck"></textarea>
+                </div>
+            `;
+            container.appendChild(featureDiv);
+        }
+        
+        function removeFeature(button) {
+            button.closest('.p-4').remove();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | ES FITT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            light: '#ffffff',
+                            dark: '#000000',
+                        },
+                        accent: {
+                            green: '#22c55e',
+                            blue: '#3b82f6',
+                            teal: '#14b8a6',
+                            red: '#ef4444',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Bengali', 'sans-serif'],
+                        bengali: ['Noto Sans Bengali', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+        }
+        .success-icon {
+            animation: scaleIn 0.5s ease-out, pulse 2s ease-in-out infinite;
+        }
+        @keyframes scaleIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 20px rgba(34, 197, 94, 0);
+            }
+        }
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 100;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        .fade-in-delay-1 {
+            opacity: 0;
+            animation: fadeIn 0.6s ease-out 0.2s forwards;
+        }
+        .fade-in-delay-2 {
+            opacity: 0;
+            animation: fadeIn 0.6s ease-out 0.4s forwards;
+        }
+        .fade-in-delay-3 {
+            opacity: 0;
+            animation: fadeIn 0.6s ease-out 0.6s forwards;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .timeline-line {
+            background: linear-gradient(to bottom, #22c55e 0%, #22c55e 33%, #14b8a6 33%, #14b8a6 66%, #3b82f6 66%, #3b82f6 100%);
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-black text-black dark:text-white min-h-screen transition-colors duration-300">
+    
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/95 dark:bg-black/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gray-100 dark:bg-gray-900 rounded-lg flex items-center justify-center border border-gray-200 dark:border-gray-800">
+                        <span class="text-black dark:text-white font-bold text-sm">ES</span>
+                    </div>
+                    <div>
+                        <h1 class="text-black dark:text-white font-bold text-lg leading-none">ES FITT</h1>
+                        <span class="text-accent-teal text-[10px] uppercase tracking-wider">Next Level Tees</span>
+                    </div>
+                </a>
+                
+                <!-- Dark Mode Toggle -->
+                <button id="darkModeToggle" class="flex items-center justify-center w-10 h-10 rounded-full border border-gray-300 dark:border-[#333333] bg-gray-100 dark:bg-[#1a1a1a] text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-[#252525] transition-colors">
+                    <svg class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                    </svg>
+                    <svg class="w-5 h-5 block dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Steps - All Completed -->
+    <div class="bg-gray-50 dark:bg-[#0a0a0a] border-b border-gray-200 dark:border-[#1a1a1a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-center gap-2 sm:gap-4">
+                <!-- Step 1 -->
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-full bg-accent-green flex items-center justify-center text-white">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <span class="hidden sm:block text-sm text-black dark:text-white font-medium font-bengali">কার্ট</span>
+                </div>
+                
+                <div class="w-8 sm:w-16 h-0.5 bg-accent-green"></div>
+                
+                <!-- Step 2 -->
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-full bg-accent-green flex items-center justify-center text-white">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <span class="hidden sm:block text-sm text-black dark:text-white font-medium font-bengali">চেকআউট</span>
+                </div>
+                
+                <div class="w-8 sm:w-16 h-0.5 bg-accent-green"></div>
+                
+                <!-- Step 3 -->
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-full bg-accent-green flex items-center justify-center text-white">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <span class="hidden sm:block text-sm text-black dark:text-white font-medium font-bengali">সম্পন্ন</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-8 lg:py-16">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Success Animation -->
+            <div class="text-center mb-10 fade-in">
+                <div class="success-icon w-24 h-24 mx-auto rounded-full bg-accent-green flex items-center justify-center mb-6">
+                    <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-bold text-black dark:text-white mb-3 font-bengali">অর্ডার সফলভাবে সম্পন্ন হয়েছে!</h1>
+                <p class="text-gray-500 dark:text-gray-400 font-bengali">আপনার অর্ডার গ্রহণ করা হয়েছে এবং শীঘ্রই প্রসেস করা হবে।</p>
+            </div>
+            
+            <!-- Order Details Card -->
+            <div class="bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl border border-gray-200 dark:border-[#1a1a1a] overflow-hidden mb-6 fade-in-delay-1">
+                
+                <!-- Order ID Header -->
+                <div class="bg-accent-teal/10 px-5 py-4 border-b border-gray-200 dark:border-[#1a1a1a]">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 font-bengali">অর্ডার আইডি</p>
+                            <p class="text-lg font-bold text-accent-teal">#ES-2024-78542</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs text-gray-500 dark:text-gray-400 font-bengali">তারিখ</p>
+                            <p class="text-sm font-medium text-black dark:text-white">২০ ফেব্রুয়ারি, ২০২৬</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Order Items -->
+                <div class="p-5 border-b border-gray-200 dark:border-[#1a1a1a]">
+                    <h3 class="text-sm font-semibold text-black dark:text-white mb-4 font-bengali">অর্ডার আইটেম</h3>
+                    
+                    <div class="space-y-3">
+                        <!-- Item 1 -->
+                        <div class="flex items-center gap-3">
+                            <div class="w-14 h-14 rounded-lg overflow-hidden bg-gray-200 dark:bg-[#111111] flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=100&h=100&fit=crop" alt="Product" class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="text-sm font-medium text-black dark:text-white truncate">Mens Premium T-Shirt - Explicit</h4>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">সাইজ: L | কালার: হলুদ | × 2</p>
+                            </div>
+                            <span class="text-sm font-semibold text-black dark:text-white">৳1,440</span>
+                        </div>
+                        
+                        <!-- Item 2 -->
+                        <div class="flex items-center gap-3">
+                            <div class="w-14 h-14 rounded-lg overflow-hidden bg-gray-200 dark:bg-[#111111] flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=100&h=100&fit=crop" alt="Product" class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="text-sm font-medium text-black dark:text-white truncate">Classic Striped T-Shirt</h4>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">সাইজ: XL | কালার: কালো | × 1</p>
+                            </div>
+                            <span class="text-sm font-semibold text-black dark:text-white">৳799</span>
+                        </div>
+                        
+                        <!-- Item 3 -->
+                        <div class="flex items-center gap-3">
+                            <div class="w-14 h-14 rounded-lg overflow-hidden bg-gray-200 dark:bg-[#111111] flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=100&h=100&fit=crop" alt="Product" class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="text-sm font-medium text-black dark:text-white truncate">Casual Comfort Tee</h4>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">সাইজ: M | কালার: সাদা | × 1</p>
+                            </div>
+                            <span class="text-sm font-semibold text-black dark:text-white">৳750</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Shipping Info -->
+                <div class="p-5 border-b border-gray-200 dark:border-[#1a1a1a]">
+                    <h3 class="text-sm font-semibold text-black dark:text-white mb-3 font-bengali">ডেলিভারি ঠিকানা</h3>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-full bg-accent-teal/10 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 text-accent-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-medium text-black dark:text-white text-sm">মোঃ রহিম উদ্দিন</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">01712345678</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">বাড়ি নং ১২, রোড ৫, ব্লক এ, মিরপুর-১০, ঢাকা-১২১৬</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Payment Info -->
+                <div class="p-5 border-b border-gray-200 dark:border-[#1a1a1a]">
+                    <h3 class="text-sm font-semibold text-black dark:text-white mb-3 font-bengali">পেমেন্ট তথ্য</h3>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-accent-teal/10 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 text-accent-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-medium text-black dark:text-white text-sm font-bengali">ক্যাশ অন ডেলিভারি</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 font-bengali">প্রোডাক্ট পেয়ে পেমেন্ট করুন</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Price Summary -->
+                <div class="p-5">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-500 dark:text-gray-400 font-bengali">সাবটোটাল</span>
+                            <span class="text-black dark:text-white">৳2,989</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-500 dark:text-gray-400 font-bengali">ডিসকাউন্ট</span>
+                            <span class="text-accent-green">-৳430</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-500 dark:text-gray-400 font-bengali">ডেলিভারি চার্জ</span>
+                            <span class="text-black dark:text-white">৳60</span>
+                        </div>
+                        <div class="border-t border-dashed border-gray-200 dark:border-[#222222] pt-3 mt-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-base font-semibold text-black dark:text-white font-bengali">সর্বমোট</span>
+                                <span class="text-2xl font-bold text-accent-teal">৳2,619</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Estimated Delivery -->
+            <div class="bg-accent-green/10 rounded-2xl p-5 mb-6 fade-in-delay-2">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-accent-green/20 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-6 h-6 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 font-bengali">আনুমানিক ডেলিভারি তারিখ</p>
+                        <p class="text-lg font-bold text-accent-green font-bengali">২৩-২৫ ফেব্রুয়ারি, ২০২৬</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order Timeline -->
+            <div class="bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl p-5 border border-gray-200 dark:border-[#1a1a1a] mb-6 fade-in-delay-2">
+                <h3 class="text-sm font-semibold text-black dark:text-white mb-4 font-bengali">অর্ডার ট্র্যাকিং</h3>
+                
+                <div class="relative">
+                    <!-- Timeline Line -->
+                    <div class="absolute left-5 top-5 bottom-5 w-0.5 bg-gray-200 dark:bg-[#222222]"></div>
+                    
+                    <div class="space-y-6">
+                        <!-- Step 1 - Completed -->
+                        <div class="flex items-start gap-4 relative">
+                            <div class="w-10 h-10 rounded-full bg-accent-green flex items-center justify-center flex-shrink-0 z-10">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div class="pt-2">
+                                <p class="font-medium text-black dark:text-white text-sm font-bengali">অর্ডার গ্রহণ করা হয়েছে</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">২০ ফেব্রুয়ারি, ২০২৬ - ৭:২৮ PM</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2 - In Progress -->
+                        <div class="flex items-start gap-4 relative">
+                            <div class="w-10 h-10 rounded-full bg-accent-teal flex items-center justify-center flex-shrink-0 z-10 animate-pulse">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                </svg>
+                            </div>
+                            <div class="pt-2">
+                                <p class="font-medium text-black dark:text-white text-sm font-bengali">প্রসেসিং চলছে</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 font-bengali">শীঘ্রই আপডেট আসবে</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3 - Pending -->
+                        <div class="flex items-start gap-4 relative">
+                            <div class="w-10 h-10 rounded-full bg-gray-200 dark:bg-[#222222] flex items-center justify-center flex-shrink-0 z-10">
+                                <svg class="w-5 h-5 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+                                </svg>
+                            </div>
+                            <div class="pt-2">
+                                <p class="font-medium text-gray-400 dark:text-gray-500 text-sm font-bengali">শিপমেন্ট</p>
+                                <p class="text-xs text-gray-400 dark:text-gray-600 font-bengali">অপেক্ষমাণ</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 4 - Pending -->
+                        <div class="flex items-start gap-4 relative">
+                            <div class="w-10 h-10 rounded-full bg-gray-200 dark:bg-[#222222] flex items-center justify-center flex-shrink-0 z-10">
+                                <svg class="w-5 h-5 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                                </svg>
+                            </div>
+                            <div class="pt-2">
+                                <p class="font-medium text-gray-400 dark:text-gray-500 text-sm font-bengali">ডেলিভারি সম্পন্ন</p>
+                                <p class="text-xs text-gray-400 dark:text-gray-600 font-bengali">অপেক্ষমাণ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 fade-in-delay-3">
+                <a href="index.html" class="flex-1 py-4 bg-white dark:bg-white border border-gray-200 dark:border-white text-black rounded-xl font-semibold text-sm flex items-center justify-center gap-2 hover:bg-gray-50 dark:hover:bg-gray-100 transition-colors font-bengali">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    শপিং চালিয়ে যান
+                </a>
+                <button onclick="window.print()" class="flex-1 py-4 border border-gray-200 dark:border-[#333333] text-black dark:text-white rounded-xl font-semibold text-sm flex items-center justify-center gap-2 hover:bg-gray-100 dark:hover:bg-[#111111] transition-colors font-bengali">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                    রসিদ প্রিন্ট করুন
+                </button>
+            </div>
+            
+            <!-- Help Section -->
+            <div class="mt-8 text-center fade-in-delay-3">
+                <p class="text-sm text-gray-500 dark:text-gray-400 font-bengali">কোনো সমস্যা? আমাদের সাথে যোগাযোগ করুন</p>
+                <div class="flex items-center justify-center gap-4 mt-3">
+                    <a href="tel:+8801816628413" class="flex items-center gap-2 text-sm text-accent-teal hover:underline">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                        +880 1816628413
+                    </a>
+                    <a href="mailto:contact@esfitt.com" class="flex items-center gap-2 text-sm text-accent-teal hover:underline">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        contact@esfitt.com
+                    </a>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        // Dark Mode Toggle
+        document.getElementById('darkModeToggle').addEventListener('click', function() {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Confetti Animation on Load
+        function createConfetti() {
+            const colors = ['#22c55e', '#14b8a6', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = Math.random() * 10 + 5 + 'px';
+                document.body.appendChild(confetti);
+                
+                const animation = confetti.animate([
+                    { 
+                        transform: 'translateY(-10vh) rotate(0deg)', 
+                        opacity: 1 
+                    },
+                    { 
+                        transform: `translateY(100vh) rotate(${Math.random() * 720}deg)`, 
+                        opacity: 0 
+                    }
+                ], {
+                    duration: Math.random() * 2000 + 2000,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                });
+                
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+
+        // Trigger confetti on page load
+        window.addEventListener('load', () => {
+            setTimeout(createConfetti, 500);
+        });
+    </script>
+
+</body>
+</html>

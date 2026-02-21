@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ES FITT - Next Level Tees</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            light: '#ffffff',
+                            dark: '#000000',
+                        },
+                        accent: {
+                            green: '#22c55e',
+                            blue: '#3b82f6',
+                            teal: '#14b8a6',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Bengali', 'sans-serif'],
+                        bengali: ['Noto Sans Bengali', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+        }
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+        }
+        .image-gallery-thumb {
+            transition: all 0.2s ease;
+        }
+        .image-gallery-thumb:hover {
+            opacity: 1;
+            border-color: #22c55e;
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-black text-black dark:text-white min-h-screen transition-colors duration-300">
+    
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 bg-white/95 dark:bg-black/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gray-100 dark:bg-gray-900 rounded-lg flex items-center justify-center border border-gray-200 dark:border-gray-800">
+                        <span class="text-black dark:text-white font-bold text-sm">ES</span>
+                    </div>
+                    <div>
+                        <h1 class="text-black dark:text-white font-bold text-lg leading-none">ES FITT</h1>
+                        <span class="text-accent-teal text-[10px] uppercase tracking-wider">Next Level Tees</span>
+                    </div>
+                </div>
+                
+                <!-- Navigation Buttons -->
+                <div class="flex items-center gap-3">
+                    <!-- Dark Mode Toggle -->
+                    <button id="darkModeToggle" class="flex items-center justify-center w-10 h-10 rounded-full border border-gray-300 dark:border-[#333333] bg-gray-100 dark:bg-[#1a1a1a] text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-[#252525] transition-colors">
+                        <!-- Sun icon (shown in dark mode) -->
+                        <svg class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                        </svg>
+                        <!-- Moon icon (shown in light mode) -->
+                        <svg class="w-5 h-5 block dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                        </svg>
+                    </button>
+                    
+                    <a href="#" class="flex items-center gap-2 px-4 py-2 rounded-md border border-gray-300 dark:border-[#3a3a3a] text-sm text-gray-700 dark:text-[#e0e0e0] hover:bg-gray-50 dark:hover:bg-[#1a1a1a] transition-colors font-bengali">
+                        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+                        </svg>
+                        লগিন
+                    </a>
+                    <a href="#" class="flex items-center gap-2 px-4 py-2 rounded-md bg-gray-100 dark:bg-[#181818] border border-gray-300 dark:border-[#3a3a3a] text-sm text-gray-700 dark:text-[#e0e0e0] hover:bg-gray-200 dark:hover:bg-[#222222] transition-colors">
+                        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                        </svg>
+                        <span class="hidden sm:inline font-bengali">রেজিস্টার</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Product Section -->
+        <section class="py-8 lg:py-16 bg-white dark:bg-black">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start">
+                    
+                    <!-- Product Info -->
+                    <div class="order-2 lg:order-1">
+                        <!-- Discount Badge -->
+                        <span class="inline-block px-4 py-1.5 border border-gray-300 dark:border-gray-700 rounded-md text-sm text-gray-600 dark:text-gray-400 mb-4 font-bengali">
+                            20% ডিসকাউন্ট
+                        </span>
+                        
+                        <!-- Product Title -->
+                        <h2 class="text-3xl lg:text-4xl font-bold text-black dark:text-white mb-6">
+                            Mens Premium T-Shirt - Explicit
+                        </h2>
+                        
+                        <!-- Fabric Section -->
+                        <div class="mb-6">
+                            <div class="flex items-center gap-2 mb-4">
+                                <div class="w-1 h-6 bg-accent-teal rounded-full"></div>
+                                <h3 class="text-xl font-semibold text-black dark:text-white">Fabric</h3>
+                            </div>
+                            
+                            <ul class="space-y-2.5 text-gray-600 dark:text-gray-400">
+                                <li class="flex items-start gap-3">
+                                    <span class="w-2 h-2 rounded-full bg-accent-teal mt-2 flex-shrink-0"></span>
+                                    <span>Organic Ringspun Combed Compact Cotton</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-2 h-2 rounded-full bg-accent-teal mt-2 flex-shrink-0"></span>
+                                    <span>100% Cotton</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-2 h-2 rounded-full bg-accent-teal mt-2 flex-shrink-0"></span>
+                                    <span>Regular fit, Crew Neck Mid-weight, 5.16 oz/yd² (~175 GSM)</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-2 h-2 rounded-full bg-accent-teal mt-2 flex-shrink-0"></span>
+                                    <span>Reactive Dye, enzyme and silicon washed</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-2 h-2 rounded-full bg-accent-teal mt-2 flex-shrink-0"></span>
+                                    <span>Preshunk to minimize shrinkage</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Price -->
+                        <div class="flex items-center gap-4 mb-6">
+                            <span class="text-gray-400 dark:text-gray-500 line-through text-lg">BDT 900.00</span>
+                            <span class="text-2xl font-bold text-black dark:text-white">BDT 720.00</span>
+                        </div>
+                        
+                        <!-- Add to Cart Button -->
+                        <button class="flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3 bg-white dark:bg-[#1a1a1a] border  dark:border-[#333333] rounded-lg text-black dark:text-white font-medium transition-all hover:bg-gray-100 dark:hover:bg-[#252525] hover:shadow-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            <span class="font-bengali">এখনই কিনুন</span>
+                        </button>
+                        
+                        <!-- Divider -->
+                        <hr class="border-gray-200 dark:border-gray-800 my-6">
+                        
+                        <!-- Features -->
+                        <div class="flex flex-wrap items-center gap-6 text-sm text-gray-600 dark:text-gray-400">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-accent-green"></span>
+                                <span class="font-bengali">প্রিমিয়াম কোয়ালিটি</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-accent-blue"></span>
+                                <span class="font-bengali">ফ্রি ডেলিভারি</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Image Gallery -->
+                    <div class="order-1 lg:order-2">
+                        <div class="bg-gray-100 dark:bg-gray-100 rounded-2xl overflow-hidden">
+                            <!-- Main Image -->
+                            <div class="aspect-square relative">
+                                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=600&fit=crop" 
+                                     alt="Mens Premium T-Shirt - Explicit" 
+                                     class="w-full h-full object-cover">
+                                <!-- Overlay Text (Design Edition badge) -->
+                                <div class="absolute top-4 left-4 bg-black/70 text-white text-xs px-2 py-1 rounded">
+                                    DESIGNER EDITION
+                                </div>
+                                <div class="absolute top-4 right-4 bg-black/70 text-accent-teal text-xs px-2 py-1 rounded rotate-90 origin-top-right translate-x-full -translate-y-full">
+                                    FABRILIFE
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Thumbnail Gallery -->
+                        <div class="flex items-center justify-center gap-4 mt-4">
+                            <div class="w-16 h-16 rounded-lg overflow-hidden border-2 border-accent-teal opacity-100 cursor-pointer image-gallery-thumb">
+                                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=100&h=100&fit=crop" 
+                                     alt="Thumbnail 1" 
+                                     class="w-full h-full object-cover">
+                            </div>
+                            <div class="w-16 h-16 rounded-lg overflow-hidden border-2 border-transparent opacity-60 cursor-pointer image-gallery-thumb hover:opacity-100">
+                                <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=100&h=100&fit=crop" 
+                                     alt="Thumbnail 2" 
+                                     class="w-full h-full object-cover">
+                            </div>
+                            <div class="w-16 h-16 rounded-lg overflow-hidden border-2 border-transparent opacity-60 cursor-pointer image-gallery-thumb hover:opacity-100">
+                                <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&h=100&fit=crop" 
+                                     alt="Thumbnail 3" 
+                                     class="w-full h-full object-cover">
+                            </div>
+                            <!-- Navigation Arrows -->
+                            <div class="flex items-center gap-2 ml-2">
+                                <button class="w-8 h-8 rounded-full border border-gray-300 dark:border-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:border-gray-500 dark:hover:border-gray-500 hover:text-black dark:hover:text-white transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                                    </svg>
+                                </button>
+                                <button class="w-8 h-8 rounded-full border border-gray-300 dark:border-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:border-gray-500 dark:hover:border-gray-500 hover:text-black dark:hover:text-white transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section class="py-12 lg:py-20 bg-white dark:bg-black">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="text-center mb-12">
+                    <span class="inline-block px-6 py-2 border border-gray-300 dark:border-gray-700 rounded-full text-sm text-gray-700 dark:text-gray-300 mb-4 font-bengali">
+                        শুধু আপনার জন্য
+                    </span>
+                    <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto font-bengali">
+                        ES FITT-এর সাথে উন্নত করুন আপনার স্টাইল — যেখানে প্রতিটি ডিজাইন ব্যক্তিত্বের প্রতিফলন বহন করে।
+                    </p>
+                </div>
+                
+                <!-- Product Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    
+                    <!-- Product Card 1 -->
+                    <div class="product-card   rounded-2xl overflow-hidden border border-gray-200 dark:border-[#222222]">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop" 
+                                 alt="Mens Premium T-Shirt - Explicit" 
+                                 class="w-full aspect-square object-cover">
+                            <!-- Discount Badge -->
+                            <span class="absolute top-4 left-4 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">
+                                -20%
+                            </span>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-black dark:text-white mb-2">Mens Premium T-Shirt - Explicit</h3>
+                            <p class="text-gray-500 dark:text-[#888888] text-sm mb-3 line-clamp-2">
+                                Fabrilife Men's Premium Quality t-shirt offers a smoother, silky feel and a more structured, mid-...
+                            </p>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-gray-400 dark:text-[#666666] line-through text-sm">BDT 900.00</span>
+                                <span class="text-black dark:text-white font-bold">BDT 720.00</span>
+                            </div>
+                            <p class="text-accent-green text-sm font-medium mb-4">Save BDT 180.00</p>
+                            <button class="w-full flex items-center justify-center gap-2 py-2.5   border border-gray-300 dark:border-[#333333] rounded-lg text-black dark:text-white font-medium hover:bg-gray-100 dark:hover:bg-[#252525] hover:shadow-lg transition-all">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                                <span class="font-bengali">এখনই কিনুন</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Card 2 -->
+                    <div class="product-card bg-gray-50 dark:bg-[#111111] rounded-2xl overflow-hidden border border-gray-200 dark:border-[#222222]">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=400&h=400&fit=crop" 
+                                 alt="Classic Striped T-Shirt" 
+                                 class="w-full aspect-square object-cover">
+                            <span class="absolute top-4 left-4 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">
+                                -15%
+                            </span>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-black dark:text-white mb-2">Classic Striped T-Shirt</h3>
+                            <p class="text-gray-500 dark:text-[#888888] text-sm mb-3 line-clamp-2">
+                                Premium cotton blend striped t-shirt with comfortable fit and modern design for everyday wear.
+                            </p>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-gray-400 dark:text-[#666666] line-through text-sm">BDT 850.00</span>
+                                <span class="text-black dark:text-white font-bold">BDT 722.50</span>
+                            </div>
+                            <p class="text-accent-green text-sm font-medium mb-4">Save BDT 127.50</p>
+                            <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-white dark:bg-[#1a1a1a] border border-gray-300 dark:border-[#333333] rounded-lg text-black dark:text-white font-medium hover:bg-gray-100 dark:hover:bg-[#252525] hover:shadow-lg transition-all">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                                <span class="font-bengali">এখনই কিনুন</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Card 3 -->
+                    <div class="product-card bg-gray-50 dark:bg-[#111111] rounded-2xl overflow-hidden border border-gray-200 dark:border-[#222222]">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=400&h=400&fit=crop" 
+                                 alt="Urban Style T-Shirt" 
+                                 class="w-full aspect-square object-cover">
+                            <span class="absolute top-4 left-4 bg-accent-blue text-white text-xs font-bold px-2 py-1 rounded">
+                                NEW
+                            </span>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-black dark:text-white mb-2">Urban Style T-Shirt</h3>
+                            <p class="text-gray-500 dark:text-[#888888] text-sm mb-3 line-clamp-2">
+                                Modern urban style t-shirt with unique graphic print and premium quality fabric.
+                            </p>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-black dark:text-white font-bold">BDT 799.00</span>
+                            </div>
+                            <p class="text-accent-blue text-sm font-medium mb-4">New Arrival</p>
+                            <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-white dark:bg-[#1a1a1a] border border-gray-300 dark:border-[#333333] rounded-lg text-black dark:text-white font-medium hover:bg-gray-100 dark:hover:bg-[#252525] hover:shadow-lg transition-all">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                                <span class="font-bengali">এখনই কিনুন</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Card 4 -->
+                    <div class="product-card bg-gray-50 dark:bg-[#111111] rounded-2xl overflow-hidden border border-gray-200 dark:border-[#222222]">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&h=400&fit=crop" 
+                                 alt="Casual Comfort T-Shirt" 
+                                 class="w-full aspect-square object-cover">
+                            <span class="absolute top-4 left-4 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">
+                                -25%
+                            </span>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-black dark:text-white mb-2">Casual Comfort T-Shirt</h3>
+                            <p class="text-gray-500 dark:text-[#888888] text-sm mb-3 line-clamp-2">
+                                Ultra-soft cotton t-shirt designed for maximum comfort and casual everyday style.
+                            </p>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-gray-400 dark:text-[#666666] line-through text-sm">BDT 1000.00</span>
+                                <span class="text-black dark:text-white font-bold">BDT 750.00</span>
+                            </div>
+                            <p class="text-accent-green text-sm font-medium mb-4">Save BDT 250.00</p>
+                            <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-white dark:bg-[#1a1a1a] border border-gray-300 dark:border-[#333333] rounded-lg text-black dark:text-white font-medium hover:bg-gray-100 dark:hover:bg-[#252525] hover:shadow-lg transition-all">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                                <span class="font-bengali">এখনই কিনুন</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-black border-t border-gray-200 dark:border-gray-800 pt-12 pb-24 lg:pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+                
+                <!-- Brand Column -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-gray-100 dark:bg-gray-900 rounded-lg flex items-center justify-center border border-gray-200 dark:border-gray-800">
+                            <span class="text-black dark:text-white font-bold text-sm">ES</span>
+                        </div>
+                        <div>
+                            <h2 class="text-black dark:text-white font-bold text-lg leading-none">ES FITT</h2>
+                            <span class="text-accent-teal text-[10px] uppercase tracking-wider">Next Level Tees</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                        Bringing you good vibes, quality content, and meaningful experiences that matter.
+                    </p>
+                </div>
+                
+                <!-- Contact Column -->
+                <div>
+                    <h3 class="text-black dark:text-white font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-400 text-sm">
+                            <svg class="w-5 h-5 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                            <a href="mailto:contact@esfitt.com" class="hover:text-black dark:hover:text-white transition-colors">contact@esfitt.com</a>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-400 text-sm">
+                            <svg class="w-5 h-5 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            <a href="tel:+8801816628413" class="hover:text-black dark:hover:text-white transition-colors">+880 1816628413</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Follow Us Column -->
+                <div>
+                    <h3 class="text-black dark:text-white font-semibold mb-4">Follow Us</h3>
+                    <div class="flex items-center gap-4">
+                        <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors text-sm">Facebook</a>
+                        <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors text-sm">Instagram</a>
+                        <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors text-sm">LinkedIn</a>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="flex flex-col md:flex-row items-center justify-between mt-12 pt-6 border-t border-gray-200 dark:border-gray-800">
+                <div class="flex items-center gap-2 mb-4 md:mb-0">
+                    <span class="text-black dark:text-white font-bold">ES FITT</span>
+                    <span class="text-gray-500 text-sm">© 2024 All rights reserved.</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white text-sm transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white text-sm transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Live Chat Widget -->
+    <div class="fixed bottom-20 lg:bottom-6 right-6 z-50">
+        <!-- Chat Window -->
+        <div id="chatWindow" class="hidden mb-4 w-80 sm:w-96 bg-white dark:bg-[#111111] rounded-2xl shadow-2xl border border-gray-200 dark:border-[#1a1a1a] overflow-hidden">
+            <!-- Chat Header -->
+            <div class="bg-accent-teal p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-semibold text-sm">ES FITT Support</h4>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                            <span class="text-white/80 text-xs">Online</span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="text-white/80 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Chat Messages -->
+            <div class="h-80 overflow-y-auto p-4 space-y-4 bg-gray-50 dark:bg-[#0a0a0a]">
+                <!-- Welcome Message -->
+                <div class="flex items-end gap-2">
+                    <div class="w-8 h-8 bg-accent-teal rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0">ES</div>
+                    <div class="bg-white dark:bg-[#1a1a1a] rounded-2xl rounded-bl-sm px-4 py-3 max-w-[80%] shadow-sm">
+                        <p class="text-sm text-gray-700 dark:text-gray-300">👋 হ্যালো! ES FITT-এ স্বাগতম। আমি আপনাকে কীভাবে সাহায্য করতে পারি?</p>
+                        <span class="text-[10px] text-gray-400 mt-1 block">Just now</span>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="flex flex-wrap gap-2 ml-10">
+                    <button onclick="sendQuickMessage('আমি অর্ডার ট্র্যাক করতে চাই')" class="px-3 py-1.5 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333333] rounded-full text-xs text-gray-600 dark:text-gray-400 hover:border-accent-teal hover:text-accent-teal transition-colors font-bengali">
+                        অর্ডার ট্র্যাক
+                    </button>
+                    <button onclick="sendQuickMessage('সাইজ গাইড দরকার')" class="px-3 py-1.5 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333333] rounded-full text-xs text-gray-600 dark:text-gray-400 hover:border-accent-teal hover:text-accent-teal transition-colors font-bengali">
+                        সাইজ গাইড
+                    </button>
+                    <button onclick="sendQuickMessage('রিটার্ন পলিসি জানতে চাই')" class="px-3 py-1.5 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333333] rounded-full text-xs text-gray-600 dark:text-gray-400 hover:border-accent-teal hover:text-accent-teal transition-colors font-bengali">
+                        রিটার্ন পলিসি
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Chat Input -->
+            <div class="p-4 bg-white dark:bg-[#111111] border-t border-gray-200 dark:border-[#1a1a1a]">
+                <div class="flex items-center gap-2">
+                    <button class="p-2 text-gray-400 hover:text-accent-teal transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path>
+                        </svg>
+                    </button>
+                    <input type="text" id="chatInput" placeholder="মেসেজ লিখুন..." class="flex-1 px-4 py-2.5 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl border-none outline-none text-sm font-bengali placeholder:text-gray-400">
+                    <button onclick="sendMessage()" class="p-2.5 bg-accent-teal text-white rounded-xl hover:bg-accent-teal/90 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                        </svg>
+                    </button>
+                </div>
+                <p class="text-[10px] text-gray-400 text-center mt-2">Powered by ES FITT Live Support</p>
+            </div>
+        </div>
+        
+        <!-- Chat Toggle Button -->
+        <button onclick="toggleChat()" id="chatToggleBtn" class="relative w-14 h-14 bg-accent-teal rounded-full flex items-center justify-center text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all">
+            <!-- Chat Icon -->
+            <svg id="chatIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+            </svg>
+            <!-- Close Icon -->
+            <svg id="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+            <!-- Notification Badge -->
+            <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">1</span>
+        </button>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-black/90 lg:border backdrop-blur-sm border-t   border-gray-200 dark:border-gray-800 lg:w-[30%] mx-auto z-50">
+        <div class="flex items-center justify-around py-2">
+            <a href="#" class="flex flex-col items-center gap-1 px-4 py-2 text-black dark:text-white">
+                <div class="w-10 h-10 bg-gray-100 dark:bg-gray-900 rounded-full flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                    </svg>
+                </div>
+                <span class="text-xs">Home</span>
+            </a>
+            <a href="#" class="flex flex-col items-center gap-1 px-4 py-2 text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                    </svg>
+                </div>
+                <span class="text-xs">Shop</span>
+            </a>
+            <a href="#" class="flex flex-col items-center gap-1 px-4 py-2 text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <span class="text-xs">Contact</span>
+            </a>
+            <a href="#" class="flex flex-col items-center gap-1 px-4 py-2 text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                </div>
+                <span class="text-xs">Cart</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Dark Mode Toggle & Live Chat Script -->
+    <script>
+        // Toggle dark mode
+        document.getElementById('darkModeToggle').addEventListener('click', function() {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Live Chat Functions
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            const chatIcon = document.getElementById('chatIcon');
+            const closeIcon = document.getElementById('closeIcon');
+            const badge = document.querySelector('#chatToggleBtn span');
+            
+            chatWindow.classList.toggle('hidden');
+            chatIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+            
+            if (badge) badge.style.display = 'none';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            addUserMessage(message);
+            input.value = '';
+            
+            // Simulate bot response after delay
+            setTimeout(() => {
+                addBotMessage('ধন্যবাদ! আমাদের টিম শীঘ্রই আপনার সাথে যোগাযোগ করবে। আপনি এই পেজেই থাকুন।');
+            }, 1000);
+        }
+
+        function sendQuickMessage(message) {
+            addUserMessage(message);
+            
+            // Simulate bot response
+            setTimeout(() => {
+                let response = '';
+                if (message.includes('ট্র্যাক')) {
+                    response = 'অর্ডার ট্র্যাক করতে আপনার অর্ডার নম্বর দিন। উদাহরণ: ES-78542';
+                } else if (message.includes('সাইজ')) {
+                    response = 'আমাদের সাইজ গাইড: S (36"), M (38"), L (40"), XL (42"), XXL (44")। বিস্তারিত জানতে প্রোডাক্ট পেজে "সাইজ বিস্তারিত" দেখুন।';
+                } else if (message.includes('রিটার্ন')) {
+                    response = 'আমরা ৭ দিনের রিটার্ন পলিসি অফার করি। প্রোডাক্ট অবিকৃত থাকলে রিফান্ড পাবেন।';
+                }
+                addBotMessage(response);
+            }, 800);
+        }
+
+        function addUserMessage(text) {
+            const container = document.querySelector('#chatWindow .h-80');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'flex items-end gap-2 justify-end';
+            msgDiv.innerHTML = `
+                <div class="bg-accent-teal text-white rounded-2xl rounded-br-sm px-4 py-3 max-w-[80%]">
+                    <p class="text-sm font-bengali">${text}</p>
+                    <span class="text-[10px] text-white/70 mt-1 block">Just now</span>
+                </div>
+            `;
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function addBotMessage(text) {
+            const container = document.querySelector('#chatWindow .h-80');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'flex items-end gap-2';
+            msgDiv.innerHTML = `
+                <div class="w-8 h-8 bg-accent-teal rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0">ES</div>
+                <div class="bg-white dark:bg-[#1a1a1a] rounded-2xl rounded-bl-sm px-4 py-3 max-w-[80%] shadow-sm">
+                    <p class="text-sm text-gray-700 dark:text-gray-300 font-bengali">${text}</p>
+                    <span class="text-[10px] text-gray-400 mt-1 block">Just now</span>
+                </div>
+            `;
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Send on Enter key
+        document.getElementById('chatInput')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+
+</body>
+</html>

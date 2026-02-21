@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="bn" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart | ES FITT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                light: "#ffffff",
+                dark: "#000000",
+              },
+              accent: {
+                green: "#22c55e",
+                blue: "#3b82f6",
+                teal: "#14b8a6",
+                red: "#ef4444",
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "Noto Sans Bengali", "sans-serif"],
+              bengali: ["Noto Sans Bengali", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", "Noto Sans Bengali", sans-serif;
+      }
+      .cart-item {
+        transition: all 0.3s ease;
+      }
+      .cart-item:hover {
+        transform: translateX(4px);
+      }
+      .quantity-btn {
+        transition: all 0.2s ease;
+      }
+      .quantity-btn:active {
+        transform: scale(0.95);
+      }
+      .modal-backdrop {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+      .modal-content {
+        animation: modalSlideUp 0.3s ease-out;
+      }
+      @keyframes modalSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .shine-effect {
+        position: relative;
+        overflow: hidden;
+      }
+      .shine-effect::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+      .shine-effect:hover::after {
+        left: 100%;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-white dark:bg-black text-black dark:text-white min-h-screen transition-colors duration-300"
+  >
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="fixed inset-0 z-[100] hidden">
+      <div
+        class="modal-backdrop absolute inset-0 bg-black/60"
+        onclick="closeDeleteModal()"
+      ></div>
+      <div class="flex items-center justify-center min-h-screen p-4">
+        <div
+          class="modal-content relative bg-white dark:bg-[#111111] rounded-3xl p-6 w-full max-w-sm border border-gray-200 dark:border-[#222222] shadow-2xl"
+        >
+          <!-- Warning Icon -->
+          <div
+            class="w-16 h-16 mx-auto mb-4 rounded-full bg-red-500/10 flex items-center justify-center"
+          >
+            <svg
+              class="w-8 h-8 text-red-500"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+              ></path>
+            </svg>
+          </div>
+
+          <!-- Modal Content -->
+          <h3
+            class="text-xl font-bold text-center text-black dark:text-white mb-2 font-bengali"
+          >
+            আইটেম মুছে ফেলবেন?
+          </h3>
+          <p
+            class="text-sm text-center text-gray-500 dark:text-gray-400 mb-6 font-bengali"
+          >
+            এই আইটেমটি আপনার কার্ট থেকে সরিয়ে ফেলা হবে। আপনি কি নিশ্চিত?
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex gap-3">
+            <button
+              onclick="closeDeleteModal()"
+              class="flex-1 py-3 border border-gray-200 dark:border-[#333333] rounded-xl font-medium text-black dark:text-white hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition-colors font-bengali"
+            >
+              বাতিল
+            </button>
+            <button
+              onclick="confirmDelete()"
+              class="flex-1 py-3 bg-red-500 text-white rounded-xl font-medium hover:bg-red-600 transition-colors font-bengali"
+            >
+              মুছে ফেলুন
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header
+      class="sticky top-0 z-50 bg-white/95 dark:bg-black/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <!-- Back Button & Logo -->
+          <div class="flex items-center gap-4">
+            <a
+              href="index.html"
+              class="w-10 h-10 rounded-full border border-gray-300 dark:border-[#333333] flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition-colors"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 19l-7-7 7-7"
+                ></path>
+              </svg>
+            </a>
+            <div class="flex items-center gap-2">
+              <div
+                class="w-8 h-8 bg-gray-100 dark:bg-gray-900 rounded-lg flex items-center justify-center border border-gray-200 dark:border-gray-800"
+              >
+                <span class="text-black dark:text-white font-bold text-sm"
+                  >ES</span
+                >
+              </div>
+              <div>
+                <h1
+                  class="text-black dark:text-white font-bold text-lg leading-none"
+                >
+                  ES FITT
+                </h1>
+                <span
+                  class="text-accent-teal text-[10px] uppercase tracking-wider"
+                  >Next Level Tees</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Page Title - Desktop -->
+          <h2
+            class="hidden lg:block text-xl font-bold text-black dark:text-white font-bengali"
+          >
+            শপিং কার্ট
+          </h2>
+
+          <!-- Dark Mode Toggle -->
+          <button
+            id="darkModeToggle"
+            class="flex items-center justify-center w-10 h-10 rounded-full border border-gray-300 dark:border-[#333333] bg-gray-100 dark:bg-[#1a1a1a] text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-[#252525] transition-colors"
+          >
+            <svg
+              class="w-5 h-5 hidden dark:block"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+                clip-rule="evenodd"
+              ></path>
+            </svg>
+            <svg
+              class="w-5 h-5 block dark:hidden"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pb-48 lg:pb-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10">
+        <!-- Empty Cart State -->
+        <div id="emptyCartState" class="hidden text-center py-16">
+          <div
+            class="w-32 h-32 mx-auto mb-6 rounded-full bg-gray-100 dark:bg-[#111111] flex items-center justify-center"
+          >
+            <svg
+              class="w-16 h-16 text-gray-300 dark:text-gray-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+              ></path>
+            </svg>
+          </div>
+          <h2
+            class="text-2xl font-bold text-black dark:text-white mb-3 font-bengali"
+          >
+            আপনার কার্ট খালি
+          </h2>
+          <p class="text-gray-500 dark:text-gray-400 mb-8 font-bengali">
+            এখনই শপিং শুরু করুন এবং আপনার পছন্দের প্রোডাক্ট যোগ করুন!
+          </p>
+          <a
+            href="index.html"
+            class="inline-flex items-center gap-2 px-8 py-4 bg-white dark:bg-white border border-gray-200 dark:border-white text-black rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-100 transition-colors font-bengali"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+              ></path>
+            </svg>
+            শপিং শুরু করুন
+          </a>
+        </div>
+
+        <!-- Page Title - Mobile -->
+        <div id="mainCartContent">
+          <div class="lg:hidden mb-6">
+            <h2
+              class="text-2xl font-bold text-black dark:text-white font-bengali"
+            >
+              শপিং কার্ট
+            </h2>
+            <p
+              id="itemCount"
+              class="text-sm text-gray-500 dark:text-gray-400 mt-1 font-bengali"
+            >
+              ৩টি আইটেম
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Cart Items Section -->
+            <div class="lg:col-span-2 space-y-4">
+              <!-- Cart Header - Desktop -->
+              <div
+                class="hidden lg:flex items-center justify-between pb-4 border-b border-gray-200 dark:border-[#222222]"
+              >
+                <h3
+                  id="itemCountHeader"
+                  class="text-lg font-semibold text-black dark:text-white font-bengali"
+                >
+                  কার্টে আইটেম (৩)
+                </h3>
+                <button
+                  onclick="clearAllCart()"
+                  class="text-sm text-red-500 hover:text-red-600 transition-colors flex items-center gap-1 font-bengali"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                    ></path>
+                  </svg>
+                  সব মুছুন
+                </button>
+              </div>
+
+              <!-- Cart Items Container -->
+              <div id="cartItems">
+                <!-- Cart Item 1 -->
+                <div
+                  class="cart-item bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl p-4 border border-gray-200 dark:border-[#1a1a1a] hover:border-gray-300 dark:hover:border-[#2a2a2a] transition-all"
+                >
+                  <div class="flex gap-4">
+                    <!-- Product Image -->
+                    <div
+                      class="relative w-24 h-24 sm:w-32 sm:h-32 rounded-xl overflow-hidden flex-shrink-0 bg-gray-200 dark:bg-[#111111]"
+                    >
+                      <img
+                        src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200&h=200&fit=crop"
+                        alt="Product"
+                        class="w-full h-full object-cover"
+                      />
+                      <span
+                        class="absolute top-1.5 left-1.5 bg-red-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded"
+                        >-20%</span
+                      >
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-start justify-between gap-2">
+                        <div>
+                          <h4
+                            class="font-semibold text-black dark:text-white text-sm sm:text-base truncate pr-2"
+                          >
+                            Mens Premium T-Shirt - Explicit
+                          </h4>
+                          <p
+                            class="text-xs text-gray-500 dark:text-gray-400 mt-0.5 font-bengali"
+                          >
+                            সাইজ: L | কালার: হলুদ
+                          </p>
+                        </div>
+                        <!-- Delete Button - Desktop -->
+                        <button
+                          onclick="openDeleteModal()"
+                          class="hidden sm:flex w-8 h-8 rounded-full border border-gray-300 dark:border-[#333333] items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500 hover:bg-red-500/10 transition-all flex-shrink-0"
+                        >
+                          <svg
+                            class="w-4 h-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                            ></path>
+                          </svg>
+                        </button>
+                      </div>
+
+                      <!-- Price & Quantity -->
+                      <div class="flex items-end justify-between mt-3 sm:mt-4">
+                        <div>
+                          <span
+                            class="text-xs text-gray-400 dark:text-gray-500 line-through"
+                            >৳900</span
+                          >
+                          <span
+                            class="block text-lg sm:text-xl font-bold text-accent-teal"
+                            >৳720</span
+                          >
+                        </div>
+
+                        <!-- Quantity Control -->
+                        <div
+                          class="flex items-center gap-1 bg-white dark:bg-[#111111] rounded-xl border border-gray-200 dark:border-[#222222] p-1"
+                        >
+                          <button
+                            class="quantity-btn w-8 h-8 rounded-lg flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition-colors"
+                          >
+                            <svg
+                              class="w-4 h-4"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M20 12H4"
+                              ></path>
+                            </svg>
+                          </button>
+                          <span
+                            class="w-8 text-center font-semibold text-black dark:text-white text-sm"
+                            >2</span
+                          >
+                          <button
+                            class="quantity-btn w-8 h-8 rounded-lg flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition-colors"
+                          >
+                            <svg
+                              class="w-4 h-4"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M12 4v16m8-8H4"
+                              ></path>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+
+                      <!-- Mobile Delete Button -->
+                      <button
+                        onclick="openDeleteModal()"
+                        class="sm:hidden mt-3 text-xs text-red-500 flex items-center gap-1 font-bengali"
+                      >
+                        <svg
+                          class="w-3.5 h-3.5"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                          ></path>
+                        </svg>
+                        মুছে ফেলুন
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Cart Item 2 -->
+                <div
+                  class="cart-item bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl p-4 border border-gray-200 dark:border-[#1a1a1a] hover:border-gray-300 dark:hover:border-[#2a2a2a] transition-all"
+                >
+                  <div class="flex gap-4">
+                    <div
+                      class="relative w-24 h-24 sm:w-32 sm:h-32 rounded-xl overflow-hidden flex-shrink-0 bg-gray-200 dark:bg-[#111111]"
+                    >
+                      <img
+                        src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=200&h=200&fit=crop"
+                        alt="Product"
+                        class="w-full h-full object-cover"
+                      />
+                      <span
+                        class="absolute top-1.5 left-1.5 bg-blue-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded"
+                        >NEW</span
+                      >
+                    </div>
+
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-start justify-between gap-2">
+                        <div>
+                          <h4
+                            class="font-semibold text-black dark:text-white text-sm sm:text-base truncate pr-2"
+                          >
+                            Classic Striped T-Shirt
+                          </h4>
+                          <p
+                            class="text-xs text-gray-500 dark:text-gray-400 mt-0.5 font-bengali"
+                          >
+                            সাইজ: XL | কালার: কালো
+                          </p>
+                        </div>
+                        <button
+                          onclick="openDeleteModal()"
+                          class="hidden sm:flex w-8 h-8 rounded-full border border-gray-300 dark:border-[#333333] items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500 hover:bg-red-500/10 transition-all flex-shrink-0"
+                        >
+                          <svg
+                            class="w-4 h-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                            ></path>
+                          </svg>
+                        </button>
+                      </div>
+
+                      <div class="flex items-end justify-between mt-3 sm:mt-4">
+                        <div>
+                          <span
+                            class="block text-lg sm:text-xl font-bold text-accent-teal"
+                            >৳799</span
+                          >
+                        </div>
+
+                        <div
+                          class="flex items-center gap-1 bg-white dark:bg-[#111111] rounded-xl border border-gray-200 dark:border-[#222222] p-1"
+                        >
+                          <button
+                            class="quantity-btn w-8 h-8 rounded-lg flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition-colors"
+                          >
+                            <svg
+                              class="w-4 h-4"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M20 12H4"
+                              ></path>
+                            </svg>
+                          </button>
+                          <span
+                            class="w-8 text-center font-semibold text-black dark:text-white text-sm"
+                            >1</span
+                          >
+                          <button
+                            class="quantity-btn w-8 h-8 rounded-lg flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition-colors"
+                          >
+                            <svg
+                              class="w-4 h-4"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M12 4v16m8-8H4"
+                              ></path>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+
+                      <button
+                        onclick="openDeleteModal()"
+                        class="sm:hidden mt-3 text-xs text-red-500 flex items-center gap-1 font-bengali"
+                      >
+                        <svg
+                          class="w-3.5 h-3.5"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                          ></path>
+                        </svg>
+                        মুছে ফেলুন
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Cart Item 3 -->
+                <div
+                  class="cart-item bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl p-4 border border-gray-200 dark:border-[#1a1a1a] hover:border-gray-300 dark:hover:border-[#2a2a2a] transition-all"
+                >
+                  <div class="flex gap-4">
+                    <div
+                      class="relative w-24 h-24 sm:w-32 sm:h-32 rounded-xl overflow-hidden flex-shrink-0 bg-gray-200 dark:bg-[#111111]"
+                    >
+                      <img
+                        src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=200&h=200&fit=crop"
+                        alt="Product"
+                        class="w-full h-full object-cover"
+                      />
+                      <span
+                        class="absolute top-1.5 left-1.5 bg-red-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded"
+                        >-25%</span
+                      >
+                    </div>
+
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-start justify-between gap-2">
+                        <div>
+                          <h4
+                            class="font-semibold text-black dark:text-white text-sm sm:text-base truncate pr-2"
+                          >
+                            Casual Comfort Tee
+                          </h4>
+                          <p
+                            class="text-xs text-gray-500 dark:text-gray-400 mt-0.5 font-bengali"
+                          >
+                            সাইজ: M | কালার: সাদা
+                          </p>
+                        </div>
+                        <button
+                          onclick="openDeleteModal()"
+                          class="hidden sm:flex w-8 h-8 rounded-full border border-gray-300 dark:border-[#333333] items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500 hover:bg-red-500/10 transition-all flex-shrink-0"
+                        >
+                          <svg
+                            class="w-4 h-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                            ></path>
+                          </svg>
+                        </button>
+                      </div>
+
+                      <div class="flex items-end justify-between mt-3 sm:mt-4">
+                        <div>
+                          <span
+                            class="text-xs text-gray-400 dark:text-gray-500 line-through"
+                            >৳1000</span
+                          >
+                          <span
+                            class="block text-lg sm:text-xl font-bold text-accent-teal"
+                            >৳750</span
+                          >
+                        </div>
+
+                        <div
+                          class="flex items-center gap-1 bg-white dark:bg-[#111111] rounded-xl border border-gray-200 dark:border-[#222222] p-1"
+                        >
+                          <button
+                            class="quantity-btn w-8 h-8 rounded-lg flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition-colors"
+                          >
+                            <svg
+                              class="w-4 h-4"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M20 12H4"
+                              ></path>
+                            </svg>
+                          </button>
+                          <span
+                            class="w-8 text-center font-semibold text-black dark:text-white text-sm"
+                            >1</span
+                          >
+                          <button
+                            class="quantity-btn w-8 h-8 rounded-lg flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition-colors"
+                          >
+                            <svg
+                              class="w-4 h-4"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M12 4v16m8-8H4"
+                              ></path>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+
+                      <button
+                        onclick="openDeleteModal()"
+                        class="sm:hidden mt-3 text-xs text-red-500 flex items-center gap-1 font-bengali"
+                      >
+                        <svg
+                          class="w-3.5 h-3.5"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                          ></path>
+                        </svg>
+                        মুছে ফেলুন
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- End Cart Items Container -->
+
+              <!-- Coupon Code Section -->
+              <div
+                id="couponSection"
+                class="bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl p-4 border border-gray-200 dark:border-[#1a1a1a]"
+              >
+                <div class="flex items-center gap-3 mb-3">
+                  <div
+                    class="w-10 h-10 rounded-full bg-accent-teal/10 flex items-center justify-center"
+                  >
+                    <svg
+                      class="w-5 h-5 text-accent-teal"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4
+                      class="font-semibold text-black dark:text-white text-sm font-bengali"
+                    >
+                      কুপন কোড আছে?
+                    </h4>
+                    <p
+                      class="text-xs text-gray-500 dark:text-gray-400 font-bengali"
+                    >
+                      ডিসকাউন্ট পেতে কোড প্রয়োগ করুন
+                    </p>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <input
+                    type="text"
+                    id="couponInput"
+                    placeholder="কুপন কোড লিখুন"
+                    class="flex-1 px-4 py-3 bg-white dark:bg-[#111111] border border-gray-200 dark:border-[#222222] rounded-xl text-sm text-black dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-accent-teal transition-colors"
+                  />
+                  <button
+                    onclick="applyCoupon()"
+                    class="px-5 py-3 bg-accent-teal text-white rounded-xl text-sm font-semibold hover:bg-accent-teal/90 transition-colors font-bengali"
+                  >
+                    প্রয়োগ
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Order Summary Section -->
+            <div class="lg:col-span-1">
+              <div class="sticky top-24">
+                <div
+                  class="bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl p-6 border border-gray-200 dark:border-[#1a1a1a]"
+                >
+                  <h3
+                    class="text-lg font-bold text-black dark:text-white mb-6 font-bengali"
+                  >
+                    অর্ডার সামারি
+                  </h3>
+
+                  <!-- Summary Details -->
+                  <div id="orderSummary" class="space-y-4">
+                    <div class="flex items-center justify-between text-sm">
+                      <span
+                        id="summarySubtotalLabel"
+                        class="text-gray-500 dark:text-gray-400 font-bengali"
+                        >সাবটোটাল (৪ আইটেম)</span
+                      >
+                      <span
+                        id="summarySubtotal"
+                        class="text-black dark:text-white font-medium"
+                        >৳2,989</span
+                      >
+                    </div>
+                    <div class="flex items-center justify-between text-sm">
+                      <span
+                        class="text-gray-500 dark:text-gray-400 font-bengali"
+                        >ডিসকাউন্ট</span
+                      >
+                      <span
+                        id="summaryDiscount"
+                        class="text-accent-green font-medium"
+                        >-৳430</span
+                      >
+                    </div>
+                    <div class="flex items-center justify-between text-sm">
+                      <span
+                        class="text-gray-500 dark:text-gray-400 font-bengali"
+                        >ডেলিভারি চার্জ</span
+                      >
+                      <span
+                        id="summaryDelivery"
+                        class="text-black dark:text-white font-medium"
+                        >৳60</span
+                      >
+                    </div>
+
+                    <!-- Divider -->
+                    <div
+                      class="border-t border-dashed border-gray-200 dark:border-[#222222] my-4"
+                    ></div>
+
+                    <!-- Total -->
+                    <div class="flex items-center justify-between">
+                      <span
+                        class="text-base font-semibold text-black dark:text-white font-bengali"
+                        >মোট</span
+                      >
+                      <span
+                        id="summaryTotal"
+                        class="text-2xl font-bold text-accent-teal"
+                        >৳2,619</span
+                      >
+                    </div>
+
+                    <!-- Savings Badge -->
+                    <div
+                      class="flex items-center gap-2 bg-accent-green/10 rounded-xl p-3 mt-4"
+                    >
+                      <svg
+                        class="w-5 h-5 text-accent-green"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                        ></path>
+                      </svg>
+                      <span
+                        id="summarySavings"
+                        class="text-sm text-accent-green font-medium font-bengali"
+                        >আপনি সেভ করছেন ৳430!</span
+                      >
+                    </div>
+                  </div>
+
+                  <!-- Checkout Button - White Style -->
+                  <a
+                    href="checkout.html"
+                    class="shine-effect w-full mt-6 py-4 bg-white dark:bg-white border border-gray-200 dark:border-white text-black rounded-xl font-semibold text-base flex items-center justify-center gap-2 hover:bg-gray-50 dark:hover:bg-gray-100 transition-all duration-300 font-bengali"
+                  >
+                    চেকআউট করুন
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M17 8l4 4m0 0l-4 4m4-4H3"
+                      ></path>
+                    </svg>
+                  </a>
+
+                  <!-- Continue Shopping -->
+                  <a
+                    href="index.html"
+                    class="w-full mt-3 py-3 border border-gray-200 dark:border-[#222222] text-black dark:text-white rounded-xl font-medium text-sm flex items-center justify-center gap-2 hover:bg-gray-100 dark:hover:bg-[#111111] transition-colors font-bengali"
+                  >
+                    <svg
+                      class="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M7 16l-4-4m0 0l4-4m-4 4h18"
+                      ></path>
+                    </svg>
+                    শপিং চালিয়ে যান
+                  </a>
+
+                  <!-- Trust Badges -->
+                  <div
+                    class="mt-6 pt-6 border-t border-gray-200 dark:border-[#1a1a1a]"
+                  >
+                    <div class="grid grid-cols-3 gap-3">
+                      <div class="text-center">
+                        <div
+                          class="w-10 h-10 mx-auto rounded-full bg-gray-100 dark:bg-[#111111] flex items-center justify-center mb-2"
+                        >
+                          <svg
+                            class="w-5 h-5 text-accent-teal"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                            ></path>
+                          </svg>
+                        </div>
+                        <span
+                          class="text-[10px] text-gray-500 dark:text-gray-400 font-bengali"
+                          >সিকিউর</span
+                        >
+                      </div>
+                      <div class="text-center">
+                        <div
+                          class="w-10 h-10 mx-auto rounded-full bg-gray-100 dark:bg-[#111111] flex items-center justify-center mb-2"
+                        >
+                          <svg
+                            class="w-5 h-5 text-accent-teal"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"
+                            ></path>
+                          </svg>
+                        </div>
+                        <span
+                          class="text-[10px] text-gray-500 dark:text-gray-400 font-bengali"
+                          >ফ্রি ডেলিভারি</span
+                        >
+                      </div>
+                      <div class="text-center">
+                        <div
+                          class="w-10 h-10 mx-auto rounded-full bg-gray-100 dark:bg-[#111111] flex items-center justify-center mb-2"
+                        >
+                          <svg
+                            class="w-5 h-5 text-accent-teal"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                            ></path>
+                          </svg>
+                        </div>
+                        <span
+                          class="text-[10px] text-gray-500 dark:text-gray-400 font-bengali"
+                          >ইজি রিটার্ন</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End mainCartContent -->
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Checkout Bar -->
+    <div
+      id="mobileBottomBar"
+      class="fixed bottom-0 left-0 right-0 bg-white dark:bg-[#0a0a0a] border-t border-gray-200 dark:border-[#1a1a1a] p-4 lg:hidden z-50"
+    >
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <p class="text-xs text-gray-500 dark:text-gray-400 font-bengali">
+            মোট মূল্য
+          </p>
+          <p id="mobileTotal" class="text-xl font-bold text-accent-teal">
+            ৳2,619
+          </p>
+        </div>
+        <a
+          href="checkout.html"
+          class="shine-effect flex-1 max-w-[200px] py-3.5 bg-white dark:bg-white border border-gray-200 dark:border-white text-black rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all font-bengali"
+        >
+          চেকআউট করুন
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17 8l4 4m0 0l-4 4m4-4H3"
+            ></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Store JS -->
+  </body>
+</html>

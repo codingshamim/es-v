@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | ES FITT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            light: '#ffffff',
+                            dark: '#000000',
+                        },
+                        accent: {
+                            green: '#22c55e',
+                            blue: '#3b82f6',
+                            teal: '#14b8a6',
+                            red: '#ef4444',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Bengali', 'sans-serif'],
+                        bengali: ['Noto Sans Bengali', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+        }
+        .profile-card {
+            transition: all 0.3s ease;
+        }
+        .profile-card:hover {
+            transform: translateY(-2px);
+        }
+        .tab-button {
+            transition: all 0.2s ease;
+        }
+        .tab-button.active {
+            border-bottom: 2px solid #14b8a6;
+            color: #14b8a6;
+        }
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-black text-black dark:text-white min-h-screen transition-colors duration-300">
+    
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/95 dark:bg-black/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Back Button & Logo -->
+                <div class="flex items-center gap-4">
+                    <a href="index.html" class="w-10 h-10 rounded-full border border-gray-300 dark:border-[#333333] flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </a>
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-gray-100 dark:bg-gray-900 rounded-lg flex items-center justify-center border border-gray-200 dark:border-gray-800">
+                            <span class="text-black dark:text-white font-bold text-sm">ES</span>
+                        </div>
+                        <div>
+                            <h1 class="text-black dark:text-white font-bold text-lg leading-none">ES FITT</h1>
+                            <span class="text-accent-teal text-[10px] uppercase tracking-wider">Next Level Tees</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dark Mode Toggle -->
+                <button id="darkModeToggle" class="flex items-center justify-center w-10 h-10 rounded-full border border-gray-300 dark:border-[#333333] bg-gray-100 dark:bg-[#1a1a1a] text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-[#252525] transition-colors">
+                    <svg class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                    </svg>
+                    <svg class="w-5 h-5 block dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="py-6 lg:py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Profile Header -->
+            <div class="bg-gradient-to-br from-accent-teal/10 to-accent-blue/10 rounded-2xl p-6 sm:p-8 mb-6 border border-gray-200 dark:border-[#1a1a1a]">
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                    <!-- Avatar -->
+                    <div class="relative">
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-accent-teal to-accent-blue flex items-center justify-center text-white text-3xl sm:text-4xl font-bold border-4 border-white dark:border-black shadow-lg">
+                            র
+                        </div>
+                        <button class="absolute bottom-0 right-0 w-10 h-10 rounded-full bg-white dark:bg-[#111111] border-2 border-white dark:border-[#111111] flex items-center justify-center text-accent-teal hover:bg-gray-50 dark:hover:bg-[#1a1a1a] transition-colors shadow-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <!-- User Info -->
+                    <div class="flex-1 text-center sm:text-left">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-black dark:text-white mb-2 font-bengali">মোঃ রহিম উদ্দিন</h2>
+                        <p class="text-gray-500 dark:text-gray-400 mb-4 font-bengali">rahimuddin@email.com</p>
+                        
+                        <!-- Stats -->
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4 sm:gap-6">
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-accent-teal">১২</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 font-bengali">মোট অর্ডার</p>
+                            </div>
+                            <div class="w-px h-8 bg-gray-200 dark:bg-[#333333]"></div>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-accent-green">৮</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 font-bengali">সম্পন্ন</p>
+                            </div>
+                            <div class="w-px h-8 bg-gray-200 dark:bg-[#333333]"></div>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-accent-blue">৩</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 font-bengali">প্রক্রিয়াধীন</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tabs -->
+            <div class="flex items-center gap-2 sm:gap-4 mb-6 overflow-x-auto pb-2 border-b border-gray-200 dark:border-[#1a1a1a]">
+                <button onclick="switchTab('personal')" class="tab-button active px-4 py-2 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-accent-teal whitespace-nowrap font-bengali">
+                    ব্যক্তিগত তথ্য
+                </button>
+                <button onclick="switchTab('addresses')" class="tab-button px-4 py-2 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-accent-teal whitespace-nowrap font-bengali">
+                    ঠিকানা
+                </button>
+                <button onclick="switchTab('orders')" class="tab-button px-4 py-2 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-accent-teal whitespace-nowrap font-bengali">
+                    অর্ডার ইতিহাস
+                </button>
+                <button onclick="switchTab('settings')" class="tab-button px-4 py-2 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-accent-teal whitespace-nowrap font-bengali">
+                    সেটিংস
+                </button>
+            </div>
+            
+            <!-- Tab Content -->
+            <div class="space-y-6">
+                
+                <!-- Personal Information Tab -->
+                <div id="tab-personal" class="tab-content">
+                    <div class="bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl p-5 sm:p-6 border border-gray-200 dark:border-[#1a1a1a]">
+                        <h3 class="text-lg font-bold text-black dark:text-white mb-6 font-bengali">ব্যক্তিগত তথ্য</h3>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                            <!-- Full Name -->
+                            <div class="sm:col-span-2">
+                                <label class="block text-sm font-medium text-black dark:text-white mb-2 font-bengali">পুরো নাম</label>
+                                <input type="text" value="মোঃ রহিম উদ্দিন" class="form-input w-full px-4 py-3 bg-white dark:bg-[#111111] border border-gray-200 dark:border-[#222222] rounded-xl text-sm text-black dark:text-white focus:outline-none focus:border-accent-teal transition-colors">
+                            </div>
+                            
+                            <!-- Email -->
+                            <div>
+                                <label class="block text-sm font-medium text-black dark:text-white mb-2 font-bengali">ইমেইল</label>
+                                <input type="email" value="rahimuddin@email.com" class="form-input w-full px-4 py-3 bg-white dark:bg-[#111111] border border-gray-200 dark:border-[#222222] rounded-xl text-sm text-black dark:text-white focus:outline-none focus:border-accent-teal transition-colors">
+                            </div>
+                            
+                            <!-- Phone -->
+                            <div>
+                                <label class="block text-sm font-medium text-black dark:text-white mb-2 font-bengali">ফোন নম্বর</label>
+                                <input type="tel" value="01712345678" class="form-input w-full px-4 py-3 bg-white dark:bg-[#111111] border border-gray-200 dark:border-[#222222] rounded-xl text-sm text-black dark:text-white focus:outline-none focus:border-accent-teal transition-colors">
+                            </div>
+                            
+                            <!-- Date of Birth -->
+                            <div>
+                                <label class="block text-sm font-medium text-black dark:text-white mb-2 font-bengali">জন্ম তারিখ</label>
+                                <input type="date" value="1995-05-15" class="form-input w-full px-4 py-3 bg-white dark:bg-[#111111] border border-gray-200 dark:border-[#222222] rounded-xl text-sm text-black dark:text-white focus:outline-none focus:border-accent-teal transition-colors">
+                            </div>
+                            
+                            <!-- Gender -->
+                            <div>
+                                <label class="block text-sm font-medium text-black dark:text-white mb-2 font-bengali">লিঙ্গ</label>
+                                <select class="form-input w-full px-4 py-3 bg-white dark:bg-[#111111] border border-gray-200 dark:border-[#222222] rounded-xl text-sm text-black dark:text-white focus:outline-none focus:border-accent-teal transition-colors">
+                                    <option value="male">পুরুষ</option>
+                                    <option value="female">মহিলা</option>
+                                    <option value="other">অন্যান্য</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Save Button -->
+                        <button class="mt-6 px-6 py-3 bg-white dark:bg-white border border-gray-200 dark:border-white text-black rounded-xl font-semibold text-sm hover:bg-gray-50 dark:hover:bg-gray-100 transition-colors font-bengali">
+                            পরিবর্তন সংরক্ষণ করুন
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Addresses Tab -->
+                <div id="tab-addresses" class="tab-content hidden">
+                    <div class="space-y-4">
+                        <!-- Address Card 1 -->
+                        <div class="profile-card bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl p-5 sm:p-6 border border-gray-200 dark:border-[#1a1a1a]">
+                            <div class="flex items-start justify-between gap-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <h4 class="font-semibold text-black dark:text-white font-bengali">বাড়ি</h4>
+                                        <span class="px-2 py-0.5 bg-accent-teal/10 text-accent-teal text-xs rounded-full font-bengali">ডিফল্ট</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-1 font-bengali">মোঃ রহিম উদ্দিন</p>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-1 font-bengali">01712345678</p>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400 font-bengali">বাড়ি নং ১২, রোড ৫, ব্লক এ, মিরপুর-১০, ঢাকা-১২১৬</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button class="w-10 h-10 rounded-lg border border-gray-200 dark:border-[#222222] flex items-center justify-center text-gray-400 hover:text-accent-teal hover:border-accent-teal transition-colors">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="w-10 h-10 rounded-lg border border-gray-200 dark:border-[#222222] flex items-center justify-center text-red-400 hover:text-red-500 hover:border-red-500 transition-colors">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Add New Address Button -->
+                        <button class="w-full py-4 border-2 border-dashed border-gray-300 dark:border-[#333333] rounded-2xl text-gray-500 dark:text-gray-400 hover:border-accent-teal hover:text-accent-teal transition-colors font-bengali">
+                            <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                            নতুন ঠিকানা যোগ করুন
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Orders Tab -->
+                <div id="tab-orders" class="tab-content hidden">
+                    <div class="space-y-4">
+                        <!-- Order Card 1 -->
+                        <div class="profile-card bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl p-5 sm:p-6 border border-gray-200 dark:border-[#1a1a1a]">
+                            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
+                                <div>
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <h4 class="font-semibold text-black dark:text-white font-bengali">অর্ডার #ES-2024-78542</h4>
+                                        <span class="px-2 py-0.5 bg-accent-green/10 text-accent-green text-xs rounded-full font-bengali">সম্পন্ন</span>
+                                    </div>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 font-bengali">২০ ফেব্রুয়ারি, ২০২৬</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <a href="tracking.html" class="px-4 py-2 border border-gray-200 dark:border-[#222222] rounded-xl text-sm text-black dark:text-white hover:bg-gray-100 dark:hover:bg-[#111111] transition-colors font-bengali">
+                                        ট্র্যাক করুন
+                                    </a>
+                                    <a href="order-confirm.html" class="px-4 py-2 bg-white dark:bg-white border border-gray-200 dark:border-white text-black rounded-xl text-sm font-semibold hover:bg-gray-50 dark:hover:bg-gray-100 transition-colors font-bengali">
+                                        বিস্তারিত
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-3 pb-4 border-b border-gray-200 dark:border-[#1a1a1a] mb-4">
+                                <div class="w-16 h-16 rounded-lg overflow-hidden bg-gray-200 dark:bg-[#111111] flex-shrink-0">
+                                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=100&h=100&fit=crop" alt="Product" class="w-full h-full object-cover">
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-black dark:text-white">Mens Premium T-Shirt - Explicit</p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">সাইজ: L | কালার: হলুদ | × 2</p>
+                                </div>
+                                <span class="text-sm font-semibold text-black dark:text-white">৳1,440</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-500 dark:text-gray-400 font-bengali">মোট: <span class="font-semibold text-black dark:text-white">৳2,619</span></span>
+                                <button class="text-sm text-accent-teal hover:underline font-bengali">পুনরায় অর্ডার করুন</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Order Card 2 -->
+                        <div class="profile-card bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl p-5 sm:p-6 border border-gray-200 dark:border-[#1a1a1a]">
+                            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
+                                <div>
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <h4 class="font-semibold text-black dark:text-white font-bengali">অর্ডার #ES-2024-78231</h4>
+                                        <span class="px-2 py-0.5 bg-accent-blue/10 text-accent-blue text-xs rounded-full font-bengali">প্রক্রিয়াধীন</span>
+                                    </div>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 font-bengali">১৮ ফেব্রুয়ারি, ২০২৬</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <a href="tracking.html" class="px-4 py-2 border border-gray-200 dark:border-[#222222] rounded-xl text-sm text-black dark:text-white hover:bg-gray-100 dark:hover:bg-[#111111] transition-colors font-bengali">
+                                        ট্র্যাক করুন
+                                    </a>
+                                    <a href="order-confirm.html" class="px-4 py-2 bg-white dark:bg-white border border-gray-200 dark:border-white text-black rounded-xl text-sm font-semibold hover:bg-gray-50 dark:hover:bg-gray-100 transition-colors font-bengali">
+                                        বিস্তারিত
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-3 pb-4 border-b border-gray-200 dark:border-[#1a1a1a] mb-4">
+                                <div class="w-16 h-16 rounded-lg overflow-hidden bg-gray-200 dark:bg-[#111111] flex-shrink-0">
+                                    <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=100&h=100&fit=crop" alt="Product" class="w-full h-full object-cover">
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-black dark:text-white">Classic Striped T-Shirt</p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">সাইজ: XL | কালার: কালো | × 1</p>
+                                </div>
+                                <span class="text-sm font-semibold text-black dark:text-white">৳799</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-500 dark:text-gray-400 font-bengali">মোট: <span class="font-semibold text-black dark:text-white">৳859</span></span>
+                                <button class="text-sm text-accent-teal hover:underline font-bengali">পুনরায় অর্ডার করুন</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Settings Tab -->
+                <div id="tab-settings" class="tab-content hidden">
+                    <div class="space-y-4">
+                        <!-- Notification Settings -->
+                        <div class="bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl p-5 sm:p-6 border border-gray-200 dark:border-[#1a1a1a]">
+                            <h3 class="text-lg font-bold text-black dark:text-white mb-4 font-bengali">নোটিফিকেশন</h3>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-medium text-black dark:text-white text-sm font-bengali">ইমেইল নোটিফিকেশন</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 font-bengali">অর্ডার আপডেট সম্পর্কে ইমেইল পান</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked class="sr-only peer">
+                                        <div class="w-11 h-6 bg-gray-200 dark:bg-[#333333] peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-accent-teal/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent-teal"></div>
+                                    </label>
+                                </div>
+                                
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-medium text-black dark:text-white text-sm font-bengali">SMS নোটিফিকেশন</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 font-bengali">অর্ডার আপডেট সম্পর্কে SMS পান</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" class="sr-only peer">
+                                        <div class="w-11 h-6 bg-gray-200 dark:bg-[#333333] peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-accent-teal/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent-teal"></div>
+                                    </label>
+                                </div>
+                                
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-medium text-black dark:text-white text-sm font-bengali">প্রমোশনাল ইমেইল</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 font-bengali">অফার এবং ডিসকাউন্ট সম্পর্কে জানুন</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked class="sr-only peer">
+                                        <div class="w-11 h-6 bg-gray-200 dark:bg-[#333333] peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-accent-teal/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent-teal"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Account Actions -->
+                        <div class="bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl p-5 sm:p-6 border border-gray-200 dark:border-[#1a1a1a]">
+                            <h3 class="text-lg font-bold text-black dark:text-white mb-4 font-bengali">অ্যাকাউন্ট</h3>
+                            
+                            <div class="space-y-3">
+                                <button class="w-full flex items-center justify-between p-4 bg-white dark:bg-[#111111] rounded-xl border border-gray-200 dark:border-[#222222] hover:border-accent-teal transition-colors">
+                                    <span class="text-sm font-medium text-black dark:text-white font-bengali">পাসওয়ার্ড পরিবর্তন করুন</span>
+                                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                                
+                                <button class="w-full flex items-center justify-between p-4 bg-white dark:bg-[#111111] rounded-xl border border-gray-200 dark:border-[#222222] hover:border-accent-teal transition-colors">
+                                    <span class="text-sm font-medium text-black dark:text-white font-bengali">প্রাইভেসি সেটিংস</span>
+                                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                                
+                                <button class="w-full flex items-center justify-between p-4 bg-white dark:bg-[#111111] rounded-xl border border-red-500/20 hover:border-red-500 transition-colors">
+                                    <span class="text-sm font-medium text-red-500 font-bengali">লগআউট</span>
+                                    <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        // Dark Mode Toggle
+        document.getElementById('darkModeToggle').addEventListener('click', function() {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Tab Switching
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

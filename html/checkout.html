@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="bn" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout | ES FITT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                light: "#ffffff",
+                dark: "#000000",
+              },
+              accent: {
+                green: "#22c55e",
+                blue: "#3b82f6",
+                teal: "#14b8a6",
+                red: "#ef4444",
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "Noto Sans Bengali", "sans-serif"],
+              bengali: ["Noto Sans Bengali", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", "Noto Sans Bengali", sans-serif;
+      }
+      .form-input:focus {
+        box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+      }
+      .payment-option {
+        transition: all 0.2s ease;
+      }
+      .payment-option.selected {
+        border-color: #14b8a6;
+        background: rgba(20, 184, 166, 0.05);
+      }
+      .shine-effect {
+        position: relative;
+        overflow: hidden;
+      }
+      .shine-effect::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+      .shine-effect:hover::after {
+        left: 100%;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-white dark:bg-black text-black dark:text-white min-h-screen transition-colors duration-300"
+  >
+    <!-- Header -->
+    <header
+      class="sticky top-0 z-50 bg-white/95 dark:bg-black/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <!-- Back Button & Logo -->
+          <div class="flex items-center gap-4">
+            <a
+              href="cart.html"
+              class="w-10 h-10 rounded-full border border-gray-300 dark:border-[#333333] flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition-colors"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 19l-7-7 7-7"
+                ></path>
+              </svg>
+            </a>
+            <div class="flex items-center gap-2">
+              <div
+                class="w-8 h-8 bg-gray-100 dark:bg-gray-900 rounded-lg flex items-center justify-center border border-gray-200 dark:border-gray-800"
+              >
+                <span class="text-black dark:text-white font-bold text-sm"
+                  >ES</span
+                >
+              </div>
+              <div>
+                <h1
+                  class="text-black dark:text-white font-bold text-lg leading-none"
+                >
+                  ES FITT
+                </h1>
+                <span
+                  class="text-accent-teal text-[10px] uppercase tracking-wider"
+                  >Next Level Tees</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Dark Mode Toggle -->
+          <button
+            id="darkModeToggle"
+            class="flex items-center justify-center w-10 h-10 rounded-full border border-gray-300 dark:border-[#333333] bg-gray-100 dark:bg-[#1a1a1a] text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-[#252525] transition-colors"
+          >
+            <svg
+              class="w-5 h-5 hidden dark:block"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+                clip-rule="evenodd"
+              ></path>
+            </svg>
+            <svg
+              class="w-5 h-5 block dark:hidden"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Progress Steps -->
+    <div
+      class="bg-gray-50 dark:bg-[#0a0a0a] border-b border-gray-200 dark:border-[#1a1a1a]"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="flex items-center justify-center gap-2 sm:gap-4">
+          <!-- Step 1 -->
+          <div class="flex items-center gap-2">
+            <div
+              class="w-8 h-8 rounded-full bg-accent-green flex items-center justify-center text-white"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M5 13l4 4L19 7"
+                ></path>
+              </svg>
+            </div>
+            <span
+              class="hidden sm:block text-sm text-black dark:text-white font-medium font-bengali"
+              >কার্ট</span
+            >
+          </div>
+
+          <div class="w-8 sm:w-16 h-0.5 bg-accent-green"></div>
+
+          <!-- Step 2 -->
+          <div class="flex items-center gap-2">
+            <div
+              class="w-8 h-8 rounded-full bg-accent-teal flex items-center justify-center text-white"
+            >
+              <span class="text-sm font-bold">2</span>
+            </div>
+            <span
+              class="hidden sm:block text-sm text-black dark:text-white font-medium font-bengali"
+              >চেকআউট</span
+            >
+          </div>
+
+          <div class="w-8 sm:w-16 h-0.5 bg-gray-200 dark:bg-[#333333]"></div>
+
+          <!-- Step 3 -->
+          <div class="flex items-center gap-2">
+            <div
+              class="w-8 h-8 rounded-full bg-gray-200 dark:bg-[#333333] flex items-center justify-center text-gray-500 dark:text-gray-400"
+            >
+              <span class="text-sm font-bold">3</span>
+            </div>
+            <span
+              class="hidden sm:block text-sm text-gray-400 dark:text-gray-500 font-bengali"
+              >সম্পন্ন</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pb-32 lg:pb-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Checkout Form Section -->
+          <div class="lg:col-span-2 space-y-6">
+            <!-- Shipping Information -->
+            <div
+              class="bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl p-5 sm:p-6 border border-gray-200 dark:border-[#1a1a1a]"
+            >
+              <div class="flex items-center gap-3 mb-6">
+                <div
+                  class="w-10 h-10 rounded-full bg-accent-teal/10 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5 text-accent-teal"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    ></path>
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    ></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3
+                    class="text-lg font-bold text-black dark:text-white font-bengali"
+                  >
+                    ডেলিভারি তথ্য
+                  </h3>
+                  <p
+                    class="text-xs text-gray-500 dark:text-gray-400 font-bengali"
+                  >
+                    আপনার ঠিকানা ও যোগাযোগ তথ্য দিন
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Full Name -->
+                <div class="sm:col-span-2">
+                  <label
+                    class="block text-sm font-medium text-black dark:text-white mb-2 font-bengali"
+                    >পুরো নাম <span class="text-red-500">*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="fullName"
+                    placeholder="আপনার নাম লিখুন"
+                    class="form-input w-full px-4 py-3 bg-white dark:bg-[#111111] border border-gray-200 dark:border-[#222222] rounded-xl text-sm text-black dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-accent-teal transition-colors"
+                  />
+                </div>
+
+                <!-- Phone -->
+                <div>
+                  <label
+                    class="block text-sm font-medium text-black dark:text-white mb-2 font-bengali"
+                    >ফোন নম্বর <span class="text-red-500">*</span></label
+                  >
+                  <input
+                    type="tel"
+                    id="phone"
+                    placeholder="01XXXXXXXXX"
+                    class="form-input w-full px-4 py-3 bg-white dark:bg-[#111111] border border-gray-200 dark:border-[#222222] rounded-xl text-sm text-black dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-accent-teal transition-colors"
+                  />
+                </div>
+
+                <!-- Email -->
+                <div>
+                  <label
+                    class="block text-sm font-medium text-black dark:text-white mb-2 font-bengali"
+                    >ইমেইল (ঐচ্ছিক)</label
+                  >
+                  <input
+                    type="email"
+                    id="email"
+                    placeholder="example@email.com"
+                    class="form-input w-full px-4 py-3 bg-white dark:bg-[#111111] border border-gray-200 dark:border-[#222222] rounded-xl text-sm text-black dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-accent-teal transition-colors"
+                  />
+                </div>
+
+                <!-- City -->
+                <div>
+                  <label
+                    class="block text-sm font-medium text-black dark:text-white mb-2 font-bengali"
+                    >শহর <span class="text-red-500">*</span></label
+                  >
+                  <select
+                    id="city"
+                    class="form-input w-full px-4 py-3 bg-white dark:bg-[#111111] border border-gray-200 dark:border-[#222222] rounded-xl text-sm text-black dark:text-white focus:outline-none focus:border-accent-teal transition-colors"
+                  >
+                    <option value="">শহর নির্বাচন করুন</option>
+                    <option value="dhaka">ঢাকা</option>
+                    <option value="chittagong">চট্টগ্রাম</option>
+                    <option value="sylhet">সিলেট</option>
+                    <option value="rajshahi">রাজশাহী</option>
+                    <option value="khulna">খুলনা</option>
+                    <option value="barishal">বরিশাল</option>
+                    <option value="rangpur">রংপুর</option>
+                    <option value="mymensingh">ময়মনসিংহ</option>
+                  </select>
+                </div>
+
+                <!-- Area -->
+                <div>
+                  <label
+                    class="block text-sm font-medium text-black dark:text-white mb-2 font-bengali"
+                    >এলাকা</label
+                  >
+                  <input
+                    type="text"
+                    id="area"
+                    placeholder="এলাকার নাম"
+                    class="form-input w-full px-4 py-3 bg-white dark:bg-[#111111] border border-gray-200 dark:border-[#222222] rounded-xl text-sm text-black dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-accent-teal transition-colors"
+                  />
+                </div>
+
+                <!-- Full Address -->
+                <div class="sm:col-span-2">
+                  <label
+                    class="block text-sm font-medium text-black dark:text-white mb-2 font-bengali"
+                    >সম্পূর্ণ ঠিকানা <span class="text-red-500">*</span></label
+                  >
+                  <textarea
+                    id="address"
+                    rows="3"
+                    placeholder="বাড়ি নং, রোড, ব্লক, সেক্টর ইত্যাদি"
+                    class="form-input w-full px-4 py-3 bg-white dark:bg-[#111111] border border-gray-200 dark:border-[#222222] rounded-xl text-sm text-black dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-accent-teal transition-colors resize-none"
+                  ></textarea>
+                </div>
+
+                <!-- Order Notes -->
+                <div class="sm:col-span-2">
+                  <label
+                    class="block text-sm font-medium text-black dark:text-white mb-2 font-bengali"
+                    >অর্ডার নোট (ঐচ্ছিক)</label
+                  >
+                  <textarea
+                    id="notes"
+                    rows="2"
+                    placeholder="কোনো বিশেষ নির্দেশনা থাকলে লিখুন..."
+                    class="form-input w-full px-4 py-3 bg-white dark:bg-[#111111] border border-gray-200 dark:border-[#222222] rounded-xl text-sm text-black dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-accent-teal transition-colors resize-none"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div
+              class="bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl p-5 sm:p-6 border border-gray-200 dark:border-[#1a1a1a]"
+            >
+              <div class="flex items-center gap-3 mb-6">
+                <div
+                  class="w-10 h-10 rounded-full bg-accent-teal/10 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5 text-accent-teal"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"
+                    ></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3
+                    class="text-lg font-bold text-black dark:text-white font-bengali"
+                  >
+                    পেমেন্ট পদ্ধতি
+                  </h3>
+                  <p
+                    class="text-xs text-gray-500 dark:text-gray-400 font-bengali"
+                  >
+                    আপনার পছন্দের পেমেন্ট পদ্ধতি নির্বাচন করুন
+                  </p>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <!-- Cash on Delivery -->
+                <label
+                  class="payment-option selected flex items-center gap-4 p-4 rounded-xl border border-gray-200 dark:border-[#222222] cursor-pointer hover:border-accent-teal/50 transition-colors"
+                >
+                  <input
+                    type="radio"
+                    name="payment"
+                    value="cod"
+                    checked
+                    class="w-5 h-5 text-accent-teal focus:ring-accent-teal"
+                  />
+                  <div
+                    class="w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center"
+                  >
+                    <svg
+                      class="w-6 h-6 text-orange-500"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div class="flex-1">
+                    <p
+                      class="font-semibold text-black dark:text-white text-sm font-bengali"
+                    >
+                      ক্যাশ অন ডেলিভারি
+                    </p>
+                    <p
+                      class="text-xs text-gray-500 dark:text-gray-400 font-bengali"
+                    >
+                      প্রোডাক্ট পেয়ে পেমেন্ট করুন
+                    </p>
+                  </div>
+                  <span
+                    class="text-xs px-2 py-1 bg-accent-green/10 text-accent-green rounded-full font-bengali"
+                    >জনপ্রিয়</span
+                  >
+                </label>
+
+                <!-- bKash -->
+                <label
+                  class="payment-option flex items-center gap-4 p-4 rounded-xl border border-gray-200 dark:border-[#222222] cursor-pointer hover:border-accent-teal/50 transition-colors"
+                >
+                  <input
+                    type="radio"
+                    name="payment"
+                    value="bkash"
+                    class="w-5 h-5 text-accent-teal focus:ring-accent-teal"
+                  />
+                  <div
+                    class="w-12 h-12 rounded-xl bg-pink-100 dark:bg-pink-900/30 flex items-center justify-center"
+                  >
+                    <span class="text-pink-500 font-bold text-lg">b</span>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-semibold text-black dark:text-white text-sm">
+                      bKash
+                    </p>
+                    <p
+                      class="text-xs text-gray-500 dark:text-gray-400 font-bengali"
+                    >
+                      বিকাশ দিয়ে পেমেন্ট করুন
+                    </p>
+                  </div>
+                </label>
+
+                <!-- Nagad -->
+                <label
+                  class="payment-option flex items-center gap-4 p-4 rounded-xl border border-gray-200 dark:border-[#222222] cursor-pointer hover:border-accent-teal/50 transition-colors"
+                >
+                  <input
+                    type="radio"
+                    name="payment"
+                    value="nagad"
+                    class="w-5 h-5 text-accent-teal focus:ring-accent-teal"
+                  />
+                  <div
+                    class="w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center"
+                  >
+                    <span class="text-orange-600 font-bold text-lg">ন</span>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-semibold text-black dark:text-white text-sm">
+                      Nagad
+                    </p>
+                    <p
+                      class="text-xs text-gray-500 dark:text-gray-400 font-bengali"
+                    >
+                      নগদ দিয়ে পেমেন্ট করুন
+                    </p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Order Items Preview -->
+            <div
+              class="bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl p-5 sm:p-6 border border-gray-200 dark:border-[#1a1a1a]"
+            >
+              <div class="flex items-center justify-between mb-4">
+                <h3
+                  class="text-lg font-bold text-black dark:text-white font-bengali"
+                >
+                  অর্ডার আইটেম
+                </h3>
+                <a
+                  href="cart.html"
+                  class="text-sm text-accent-teal hover:underline font-bengali"
+                  >পরিবর্তন করুন</a
+                >
+              </div>
+
+              <div id="orderItemsPreview" class="space-y-3">
+                <!-- Items will be rendered here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Summary Section -->
+          <div class="lg:col-span-1">
+            <div class="sticky top-24">
+              <div
+                class="bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl p-6 border border-gray-200 dark:border-[#1a1a1a]"
+              >
+                <h3
+                  class="text-lg font-bold text-black dark:text-white mb-6 font-bengali"
+                >
+                  অর্ডার সামারি
+                </h3>
+
+                <!-- Summary Details -->
+                <div class="space-y-4">
+                  <div class="flex items-center justify-between text-sm">
+                    <span
+                      id="checkoutSubtotalLabel"
+                      class="text-gray-500 dark:text-gray-400 font-bengali"
+                      >সাবটোটাল (৪ আইটেম)</span
+                    >
+                    <span
+                      id="checkoutSubtotal"
+                      class="text-black dark:text-white font-medium"
+                      >৳0</span
+                    >
+                  </div>
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="text-gray-500 dark:text-gray-400 font-bengali"
+                      >ডিসকাউন্ট</span
+                    >
+                    <span
+                      id="checkoutDiscount"
+                      class="text-accent-green font-medium"
+                      >-৳0</span
+                    >
+                  </div>
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="text-gray-500 dark:text-gray-400 font-bengali"
+                      >ডেলিভারি চার্জ</span
+                    >
+                    <span
+                      id="checkoutDelivery"
+                      class="text-black dark:text-white font-medium"
+                      >৳60</span
+                    >
+                  </div>
+
+                  <!-- Divider -->
+                  <div
+                    class="border-t border-dashed border-gray-200 dark:border-[#222222] my-4"
+                  ></div>
+
+                  <!-- Total -->
+                  <div class="flex items-center justify-between">
+                    <span
+                      class="text-base font-semibold text-black dark:text-white font-bengali"
+                      >সর্বমোট</span
+                    >
+                    <span
+                      id="checkoutTotal"
+                      class="text-2xl font-bold text-accent-teal"
+                      >৳0</span
+                    >
+                  </div>
+                </div>
+
+                <!-- Place Order Button -->
+                <button
+                  id="placeOrderBtn"
+                  onclick="placeOrder()"
+                  class="shine-effect w-full mt-6 py-4 bg-white dark:bg-white border border-gray-200 dark:border-white text-black rounded-xl font-semibold text-base flex items-center justify-center gap-2 hover:bg-gray-50 dark:hover:bg-gray-100 transition-all duration-300 font-bengali"
+                >
+                  অর্ডার করুন
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                </button>
+
+                <!-- Back to Cart -->
+                <a
+                  href="cart.html"
+                  class="w-full mt-3 py-3 border border-gray-200 dark:border-[#222222] text-black dark:text-white rounded-xl font-medium text-sm flex items-center justify-center gap-2 hover:bg-gray-100 dark:hover:bg-[#111111] transition-colors font-bengali"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M7 16l-4-4m0 0l4-4m-4 4h18"
+                    ></path>
+                  </svg>
+                  কার্টে ফিরে যান
+                </a>
+
+                <!-- Secure Payment Notice -->
+                <div
+                  class="mt-6 flex items-center justify-center gap-2 text-xs text-gray-500 dark:text-gray-400"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                    ></path>
+                  </svg>
+                  <span class="font-bengali">সম্পূর্ণ সুরক্ষিত পেমেন্ট</span>
+                </div>
+              </div>
+
+              <!-- Delivery Info -->
+              <div
+                class="mt-4 bg-accent-teal/5 rounded-2xl p-4 border border-accent-teal/20"
+              >
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 rounded-full bg-accent-teal/10 flex items-center justify-center flex-shrink-0"
+                  >
+                    <svg
+                      class="w-5 h-5 text-accent-teal"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p
+                      class="text-sm font-medium text-black dark:text-white font-bengali"
+                    >
+                      দ্রুত ডেলিভারি
+                    </p>
+                    <p
+                      class="text-xs text-gray-500 dark:text-gray-400 font-bengali"
+                    >
+                      ৩-৫ কর্মদিবসের মধ্যে
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Place Order Bar -->
+    <div
+      id="mobileCheckoutBar"
+      class="fixed bottom-0 left-0 right-0 bg-white dark:bg-[#0a0a0a] border-t border-gray-200 dark:border-[#1a1a1a] p-4 lg:hidden z-50"
+    >
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <p class="text-xs text-gray-500 dark:text-gray-400 font-bengali">
+            সর্বমোট
+          </p>
+          <p
+            id="mobileCheckoutTotal"
+            class="text-xl font-bold text-accent-teal"
+          >
+            ৳0
+          </p>
+        </div>
+        <button
+          onclick="placeOrder()"
+          class="shine-effect flex-1 max-w-[200px] py-3.5 bg-white dark:bg-white border border-gray-200 dark:border-white text-black rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all font-bengali"
+        >
+          অর্ডার করুন
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M5 13l4 4L19 7"
+            ></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
